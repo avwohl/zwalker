@@ -207,12 +207,16 @@ frontier (not counted): cloak -> not yet
 
 **minizork is the milestone**: zorkie compiles the historical Mini-Zork I source
 (`mini.zil`, Release 0, 1987) and the build plays the *complete game* to its
-350/350 Stone Barrow victory — 420 commands, RNG seed 1, recorded in
-[`walkthroughs/minizork_zorkie_350.txt`](../walkthroughs/minizork_zorkie_350.txt).
-The published Release-34 binary is a *different build* with its own RNG stream,
-so the route was re-derived for this build (heal-waits in sacred rooms replace
-the published route's Troll-Room heal); the released binary stays covered by
-`walkthroughs/minizork_verified_350.txt` in the 50-solve suite.
+350/350 Stone Barrow victory, on
+[`walkthroughs/minizork_verified_350.txt`](../walkthroughs/minizork_verified_350.txt)
+— the route for the *published* binary.
+
+That is the point: once zorkie honored PROPDEF defaults (the `<PROPDEF SIZE 5>`
+the official ZILCH build also applies), the source build became
+lockstep-identical to the published `minizork.z3`, so it wins the official route
+directly. An earlier build-specific route, `minizork_zorkie_350.txt`, was tuned
+to the pre-fix SIZE=0 build and only reaches 305 on the correct build; it was
+retired in 9ae354e.
 
 The three purpose-built suite games live in [`games/zil/`](../games/zil/) and
 use only ZIL that zorkie compiles today, each exercising a different slice:

@@ -38,7 +38,7 @@ _spec.loader.exec_module(rs)
 
 # game -> (source subdir, entry file, zversion, walkthrough, solutions-glob)
 CORPUS = {
-    "minizork":        ("minizork-1987", "mini.zil", 3, "minizork_zorkie_350.txt", "minizork_zorkie*"),
+    "minizork":        ("minizork-1987", "mini.zil", 3, "minizork_verified_350.txt", "minizork_verified*"),
     "zork1":           ("zork1", "zork1.zil", 3, "zork1_zorkie_350.txt", "zork1_zorkie*"),
     "zork3":           ("zork3", "zork3.zil", 3, "zork3_verified_7.txt", "zork3_verified*"),
     "starcross":       ("starcross", "starcross.zil", 3, "starcross_verified_400.txt", "starcross_verified*"),
