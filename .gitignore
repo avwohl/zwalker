@@ -53,8 +53,6 @@ z2js_output/*.html
 !z2js_output/.gitkeep
 solutions/*_solution.json
 !solutions/.gitkeep
-# Same, for runs that drop their output in the repo root instead of solutions/
-/*_solution.json
 tests/*_walkthrough.json
 !tests/.gitkeep
 
