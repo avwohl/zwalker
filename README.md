@@ -16,7 +16,7 @@ Ballyhoo, Hollywood Hijinx, Cutthroats, Infidel, Plundered Hearts, Moonmist,
 Leather Goddesses of Phobos, The Lurking Horror — alongside modern classics
 (Photopia, Shade, Lost Pig, The Dreamhold) and IF-Comp games. Every game is
 played start to finish and reproducibly won, verified by deterministic replay
-against a fixed RNG seed. The full table, notes on the odd columns, and the replay command for every game are in [docs/VERIFIED_SOLVES.md](docs/VERIFIED_SOLVES.md).
+against a fixed RNG seed. The full table, notes on the odd columns, and the replay command for every game are in [docs/VERIFIED_SOLVES.md](https://github.com/avwohl/zwalker/blob/main/docs/VERIFIED_SOLVES.md).
 
 ## Features
 
@@ -79,7 +79,7 @@ zwalker play game.z5
 python3 scripts/replay_solve.py games/zcode/zork1.z3 walkthroughs/zork1_verified_350.txt --seeds 4
 ```
 
-More examples (Python API, test generation, use cases) are in [docs/USAGE.md](docs/USAGE.md).
+More examples (Python API, test generation, use cases) are in [docs/USAGE.md](https://github.com/avwohl/zwalker/blob/main/docs/USAGE.md).
 
 ## Documentation
 
@@ -88,20 +88,20 @@ More examples (Python API, test generation, use cases) are in [docs/USAGE.md](do
 - [Verified Solves & AI Walkthroughs](https://avwohl.github.io/zwalker/WALKTHROUGHS.html)
 - [100+ Game Sources with Download URLs](https://avwohl.github.io/zwalker/GAME_SOURCES.html)
 - [Test Suite Results](https://avwohl.github.io/zwalker/#testing)
-- [VERIFIED_SOLVES.md](docs/VERIFIED_SOLVES.md) - table of the 50 verified solves and replay commands
-- [USAGE.md](docs/USAGE.md) - Python API, walkthrough generation, use cases
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md) - source tree and key scripts
-- [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) - what works, limitations, contributing
-- [CHANGELOG.md](docs/CHANGELOG.md) - Z-machine bug fixes
-- [ZORKIE_TESTING.md](docs/ZORKIE_TESTING.md) - using the verified solves to test the [zorkie](https://github.com/avwohl/zorkie) ZIL compiler, and why released `.z` ≠ compiled historicalsource ZIL
-- [TEST_GENERATION.md](docs/TEST_GENERATION.md) - z2js test pipeline
-- [ADVANCED_SOLVER.md](docs/ADVANCED_SOLVER.md) - strategic solver design (Dec 2025)
-- [PROJECT_NOTES.md](docs/PROJECT_NOTES.md) - project overview and approach
-- [docs/archive/](docs/archive/) - historical status and progress reports
+- [VERIFIED_SOLVES.md](https://github.com/avwohl/zwalker/blob/main/docs/VERIFIED_SOLVES.md) - table of the 50 verified solves and replay commands
+- [USAGE.md](https://github.com/avwohl/zwalker/blob/main/docs/USAGE.md) - Python API, walkthrough generation, use cases
+- [ARCHITECTURE.md](https://github.com/avwohl/zwalker/blob/main/docs/ARCHITECTURE.md) - source tree and key scripts
+- [PROJECT_STATUS.md](https://github.com/avwohl/zwalker/blob/main/docs/PROJECT_STATUS.md) - what works, limitations, contributing
+- [CHANGELOG.md](https://github.com/avwohl/zwalker/blob/main/docs/CHANGELOG.md) - Z-machine bug fixes
+- [ZORKIE_TESTING.md](https://github.com/avwohl/zwalker/blob/main/docs/ZORKIE_TESTING.md) - using the verified solves to test the [zorkie](https://github.com/avwohl/zorkie) ZIL compiler, and why released `.z` ≠ compiled historicalsource ZIL
+- [TEST_GENERATION.md](https://github.com/avwohl/zwalker/blob/main/docs/TEST_GENERATION.md) - z2js test pipeline
+- [ADVANCED_SOLVER.md](https://github.com/avwohl/zwalker/blob/main/docs/ADVANCED_SOLVER.md) - strategic solver design (Dec 2025)
+- [PROJECT_NOTES.md](https://github.com/avwohl/zwalker/blob/main/docs/PROJECT_NOTES.md) - project overview and approach
+- [docs/archive/](https://github.com/avwohl/zwalker/blob/main/docs/archive/) - historical status and progress reports
 
 ## License
 
-GPL v3 License - see [LICENSE](LICENSE) file.
+GPL v3 License - see [LICENSE](https://github.com/avwohl/zwalker/blob/main/LICENSE) file.
 
 ## Credits
 
