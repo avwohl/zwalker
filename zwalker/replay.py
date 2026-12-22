@@ -208,4 +208,7 @@ def save_solution(path, game, best, *, walkthrough=None):
         "turns": best["turns"], "num_commands": len(best["commands"]),
         "score_timeline": best["timeline"], "commands": best["commands"],
     }
+    if best.get("prefix_length"):
+        record["solver"] = "search+prefix"
+        record["prefix_length"] = best["prefix_length"]
     path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

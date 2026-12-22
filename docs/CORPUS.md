@@ -2,13 +2,15 @@
 
 ## Results on 2026-12-22
 
-ZWalker verified wins on **226 distinct builds**. The [core suite](SEARCH.md)
+ZWalker verified wins on **247 distinct builds**. The [core suite](SEARCH.md)
 covers 52 published builds and 31 builds from Zorkie. The archive tests add
-143 wins. Three other endings do not count as wins.
+164 wins. Three other endings do not count as wins.
 
 - A fixed set of commands in `dfrotz` found five wins.
 - The search with Inform grammar found 15 more wins without a guide.
 - The novelty search found 42 more wins without a guide.
+- The next search found 20 more wins without a guide.
+- The search completed one partial route for Locked Door IV.
 - Guides supplied 44 routes.
 - Another 37 releases accepted existing routes or variants of those routes.
   For example, [Zork III release 17](../walkthroughs/ifarchive/zork3-r17.txt)
@@ -26,7 +28,7 @@ or Blorb files count once when the story bytes match.
   for December 1 lists 2,019 entries with Z-code or Z-code Blorb links.
   The [story identifiers](https://babel.ifarchive.org/) added 83 entries
   without those links. Of the 2,102 entries, 1,887 matched a download path
-  or a story identifier. Of the matches, 151 had a verified win.
+  or a story identifier. Of the matches, 171 had a verified win.
   A single build can match several listings. For example, the catalog can
   list a translation under both the original title and the translated title.
   The [IF Archive](https://ifarchive.org/indexes/if-archive/games/zcode/)
@@ -118,10 +120,58 @@ Run the search on the [list of names and digests](../tests/novelty_cases.json).
 The list contains no commands. The command returns status 1 if any case fails.
 
 ```bash
-build/fast/bin/python3 scripts/search_archive.py --strategy fast --jobs 3 \
+build/fast/bin/python3 scripts/search_archive.py --strategy fast --jobs 3 --confirm-dfrotz \
   --cases tests/novelty_cases.json --max-depth 32 --max-attempts 12000 \
   --out-dir build/archive/benchmark
 ```
+
+### Repeat the tests for hidden changes
+
+During development, 1,198 search runs covered 1,059 distinct builds.
+The searches found 17 wins. Three native processes
+crashed and one exceeded the time limit. Separate tests added wins for
+Locked Door, Locked Door II and Locked Door III.
+
+The [20 cases](../tests/progress_cases.json) include two releases of Elephants
+and the Afterlife. ZWalker and `dfrotz` confirmed all 20 routes.
+The first successful path in Bored Ladders used 18 commands.
+
+```bash
+build/fast/bin/python3 scripts/search_archive.py --strategy fast --jobs 2 \
+  --track-progress --confirm-dfrotz --cases tests/progress_cases.json \
+  --max-depth 36 --max-attempts 15000 --out-dir build/archive/progress
+```
+
+The option `--confirm-dfrotz` checks the opening and the complete route in
+`dfrotz`. The script saves a new route only after both interpreters confirm
+the win. A timeout or crash counts as a failure.
+
+At 2,500 attempts and 36 commands per path, the fast search solved three
+of the 20 cases. The same search with `--track-progress` solved 17.
+The sample contains known successes. Some games fare better without the
+extra checks. For example, Guss's Death required more than 10,000 attempts
+with the option.
+
+For the comparison, repeat the command twice with `--max-attempts 2500`.
+Omit `--track-progress` on the first run. Use a different output directory
+for each run. Both commands return status 1 because some cases remain unsolved.
+
+### Repeat the assisted search
+
+The [Locked Door IV route](../walkthroughs/ifarchive/locked-door-iv-safety-in-numbers.txt)
+has 36 commands. The first 27 commands supply a path to the office.
+The search uses a number from the paper and finds the last nine commands.
+Both interpreters confirmed six points out of six. The report lists the
+assisted search separately.
+
+```bash
+head -n 27 walkthroughs/ifarchive/locked-door-iv-safety-in-numbers.txt > build/office.txt
+build/fast/bin/python3 -m zwalker.cli solve games/ifarchive/stories/cfee3ace6d85*.z8 \
+  --strategy fast --track-progress --prefix build/office.txt --max-depth 43 \
+  --max-attempts 5500 -o build/office.json
+```
+
+### Search other games
 
 To search games without recorded wins, omit `--cases`. Use a separate output
 directory. For example, restrict the search to 20 SpeedIF builds.
@@ -137,6 +187,7 @@ build/fast/bin/python3 scripts/search_archive.py --strategy fast --match SpeedIF
   Each row gives the command count, seed, story digest and replay file.
 - `build/archive/benchmark/results.csv` gives attempts, distinct states and
   commands for each search case.
+- `build/archive/progress/results.csv` gives the same data for the extra cases.
 - `build/archive/ifdb.csv` lists the IFDB entries with Z-code links,
   Z-code identifiers or an identifier from a local story file.
   Filter on zero in `matched_builds` to find entries without a match.

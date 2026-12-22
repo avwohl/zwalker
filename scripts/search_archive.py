@@ -18,8 +18,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from scripts.archive_corpus import CACHE, reduce_route, story_path
 from zwalker.grammar import WORD
-from zwalker.replay import save_solution, story_id
-from zwalker.search import Commands, DIRECTIONS, VICTORY, search
+from zwalker.replay import is_death, save_solution, story_id
+from zwalker.search import Commands, DIRECTIONS, LOSS, VICTORY, search
 from zwalker.zmachine import ZMachine, ZMachineError
 
 VICTORY_RX = re.compile(VICTORY)
@@ -119,16 +119,33 @@ def scout(job):
         return f"{type(exc).__name__} {exc}"[:160]
 
 
+def confirm_dfrotz(story, commands):
+    """Check the exact route at seed 1 in an independent interpreter."""
+    def play(route):
+        # dfrotz can leave a prompt directly before a banner on the same line.
+        return re.sub(r"(?m)^>+[ \t]*", "", stream(story, route, directory))
+
+    with TemporaryDirectory() as directory:
+        if VICTORY_RX.search(play([])):
+            return False
+        transcript = play(commands)
+    return bool(VICTORY_RX.search(transcript) and not is_death(transcript)
+                and not LOSS.search(transcript))
+
+
 def scout_progress(job):
-    digest, row, attempts, depth, output = job
+    digest, row, attempts, depth, output, progress, confirm = job
     try:
         story = story_path(digest, row)
         data = story.read_bytes()
         if story_id(data) != digest:
             raise ValueError("Story digest mismatch")
-        result = search(data, strategy="fast", max_depth=depth, max_attempts=attempts)
+        result = search(data, strategy="fast", max_depth=depth, max_attempts=attempts,
+                        track_progress=progress)
         length = 0
         if result.solution:
+            if confirm and not confirm_dfrotz(story, result.solution["commands"]):
+                return "unconfirmed (dfrotz)", result.attempts, result.states, 0
             save_solution(output / f"{digest}.json", story.relative_to(REPO), result.solution)
             status = "verified"
             length = len(result.solution["commands"])
@@ -137,7 +154,9 @@ def scout_progress(job):
         else:
             status = "limit" if result.attempts >= attempts else "exhausted"
         return status, result.attempts, result.states, length
-    except (OSError, ValueError, IndexError, ZMachineError) as exc:
+    except subprocess.TimeoutExpired:
+        return "timeout (dfrotz)", "", "", ""
+    except (OSError, RuntimeError, ValueError, IndexError, ZMachineError) as exc:
         return f"{type(exc).__name__} {exc}"[:160], "", "", ""
 
 
@@ -148,6 +167,10 @@ def main():
                         help="Use dfrotz command streams or a search from Jericho snapshots")
     parser.add_argument("--max-attempts", type=int, default=2300, help="Fast search attempts per game")
     parser.add_argument("--max-depth", type=int, default=24, help="Fast search commands per path")
+    parser.add_argument("--track-progress", action="store_true",
+                        help="Track object properties and puzzle flags with fast")
+    parser.add_argument("--confirm-dfrotz", action="store_true",
+                        help="Repeat each fast search win in dfrotz before saving the route")
     parser.add_argument("--match", help="Select a path fragment or a digest prefix")
     parser.add_argument("--cases", type=Path, help="Search all stories in a JSON map of names to digests")
     parser.add_argument("--rounds", type=int, default=4, help="Command streams per story")
@@ -157,9 +180,13 @@ def main():
     if min(args.jobs, args.rounds, args.max_attempts, args.max_depth) < 1 or (
             args.limit is not None and args.limit < 1):
         parser.error("Use positive limits")
+    if args.track_progress and args.strategy != "fast":
+        parser.error("Use --track-progress with --strategy fast")
+    if args.confirm_dfrotz and args.strategy != "fast":
+        parser.error("Use --confirm-dfrotz with --strategy fast")
     if args.strategy == "fast" and not find_spec("jericho"):
         parser.error("Install the fast extra to use Jericho")
-    if args.strategy == "streams" and not shutil.which("dfrotz"):
+    if (args.strategy == "streams" or args.confirm_dfrotz) and not shutil.which("dfrotz"):
         parser.error("Put dfrotz on the search path")
     source = REPO / "build/archive/coverage.csv"
     if not (CACHE / "stories.json").exists() or (not args.cases and not source.exists()):
@@ -188,7 +215,8 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     if args.strategy == "fast":
         worker = scout_progress
-        jobs = [(h, stories[h], args.max_attempts, args.max_depth, args.out_dir)
+        jobs = [(h, stories[h], args.max_attempts, args.max_depth, args.out_dir,
+                 args.track_progress, args.confirm_dfrotz)
                 for h in digests[:args.limit]]
     else:
         worker = scout
@@ -202,11 +230,11 @@ def main():
             status, attempts, states, length = (outcome if args.strategy == "fast"
                                                 else (outcome, "", "", ""))
             writer.writerow([job[0], status, names.get(job[0], ""), attempts, states, length])
+            f.flush()
             counts[status if status in ("no grammar", "opening banner") else status.split()[0]] += 1
             if status == "verified":
                 print("Verified", job[0], job[1]["sources"][0], flush=True)
             if index % 100 == 0:
-                f.flush()
                 print(index, dict(counts), flush=True)
     print(len(jobs), dict(counts))
     return int(bool(args.cases) and counts["verified"] != len(jobs))

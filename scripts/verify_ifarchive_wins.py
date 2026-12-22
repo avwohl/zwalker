@@ -75,6 +75,9 @@ def route_data(spec):
         directives = load_directives(ROUTES / spec["walkthrough"])
         if "WIN_TEXT" not in directives:
             raise ValueError("An adapted walkthrough requires a victory message")
+    if "max_score" in spec:
+        directives["MAX_SCORE"] = spec["max_score"]
+        directives.pop("WIN_TEXT_SUFFICIENT", None)
     return read_steps(spec), directives, spec.get("seed", 1), True, guide
 
 
@@ -92,6 +95,10 @@ def replay(job):
         if spec.get("ending"):
             # A reproducible story ending can have no victory condition.
             return "ending", f"{len(result['commands'])} commands"
+        if "prefix_length" in spec:
+            if not 0 < spec["prefix_length"] < len(commands):
+                raise ValueError("The prefix must leave at least one command for search")
+            result["prefix_length"] = spec["prefix_length"]
         save_solution(output / f"{digest}.json", game.relative_to(REPO), result, walkthrough=guide)
         return "win", f"{len(result['commands'])} commands"
     except Exception as exc:

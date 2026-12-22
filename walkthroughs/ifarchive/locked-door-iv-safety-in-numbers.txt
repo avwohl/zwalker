@@ -1,0 +1,36 @@
+east
+in
+take crowbar
+out
+west
+west
+open crate
+take brass
+north
+take all
+south
+south
+east
+take plunger
+open toilet
+west
+west
+drop ladder
+stand on ladder
+take paper
+read paper
+get off ladder
+east
+north
+east
+unlock office with brass
+south
+spin safe to 0451
+take all
+north
+give apple to bob
+ask bob for iron
+unlock wooden with iron
+north
+open glass
+take all

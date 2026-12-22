@@ -5,10 +5,8 @@
 # Reproduce with the RNG-pinned replay harness (free, no API):
 #   cd ~/src/zwalker
 #   python3 scripts/replay_solve.py games/zcode/allroads.z5 walkthroughs/allroads_verified_win.txt --seeds 4
-#   => allroads_verified_win.txt: VERIFIED 36/None at seed 1 | 185 cmds | died=False | won=True
-# (The "36" is a meaningless Inform global the score reader lands on; the game
-# is scoreless - SCORE is not even a verb it recognises - so the win is
-# decided purely by the WIN_TEXT directive below.)
+# ZWalker verifies the final text at seed 1. The 185 inputs advance the
+# turn counter 172 times. All Roads has no score.
 #
 # All Roads is a Venetian assassin story told across a folded timeline: you
 # wake on the scaffold with a noose around your neck, escape through the

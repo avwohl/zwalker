@@ -8,90 +8,14 @@
   },
   "literal": false,
   "rng_seed": 1,
-  "score": 36,
+  "score": 0,
   "max_score": null,
   "won": true,
   "died": false,
   "win_text_seen": true,
-  "turns": 0,
+  "turns": 172,
   "num_commands": 185,
-  "score_timeline": [
-    {
-      "step": 67,
-      "command": "examine the painting",
-      "score": 6
-    },
-    {
-      "step": 68,
-      "command": "x steps",
-      "score": 11
-    },
-    {
-      "step": 69,
-      "command": "i",
-      "score": 16
-    },
-    {
-      "step": 70,
-      "command": "x key",
-      "score": 21
-    },
-    {
-      "step": 71,
-      "command": "drop it",
-      "score": 26
-    },
-    {
-      "step": 72,
-      "command": "run up",
-      "score": 31
-    },
-    {
-      "step": 73,
-      "command": "x florantine's door",
-      "score": 36
-    },
-    {
-      "step": 159,
-      "command": "examine dark",
-      "score": 1
-    },
-    {
-      "step": 160,
-      "command": "go up",
-      "score": 6
-    },
-    {
-      "step": 161,
-      "command": "i",
-      "score": 11
-    },
-    {
-      "step": 162,
-      "command": "x me",
-      "score": 16
-    },
-    {
-      "step": 163,
-      "command": "u",
-      "score": 21
-    },
-    {
-      "step": 164,
-      "command": "z",
-      "score": 26
-    },
-    {
-      "step": 165,
-      "command": "z",
-      "score": 31
-    },
-    {
-      "step": 166,
-      "command": "z",
-      "score": 36
-    }
-  ],
+  "score_timeline": [],
   "commands": [
     "\ud800\udc20",
     "wake up",

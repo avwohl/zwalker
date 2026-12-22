@@ -15,14 +15,9 @@ It is effectively deterministic:
     command list every seed lines these up identically -- verified: this exact
     72-command list wins 50/50 on all of seeds 1..24.
 
-SCORE READING QUIRK: the interpreter's get_score() reads Z-machine global 17,
-which in this Inform build is NOT the score global -- it holds a constant (3)
-the entire game while the real score (shown on the status line as "Score: N",
-and by the game's own SCORE verb) climbs 0 -> 50. So there is no usable
-get_score()/max_score signal for replay_solve; the win is declared purely by
-WIN_TEXT (the "*** You Rule! The game's totally over! ***" banner). This harness
-therefore reads the true score by parsing the status-line "Score: N" that the
-game bakes into every turn's output, purely as an internal tripwire.
+ZWalker reads the score from global 23 for the revised release.
+The recorder also checks the score on the status line.
+The replay requires the victory banner and 50 points.
 
 The route (12 scoring actions summing to exactly 50):
   search pizza -> file        [+2 -> 2]   Courthouse
@@ -166,6 +161,8 @@ def main():
         if a.out:
             with open(a.out, 'w') as f:
                 f.write(f'# Reverberations recorded adaptive solve, seed {seed}\n')
+                f.write("#% MAX_SCORE: 50\n")
+                f.write(r"#% WIN_TEXT: You Rule!\s+The game's totally over" + "\n")
                 for c in r.commands:
                     f.write(c + '\n')
             print('wrote', a.out)

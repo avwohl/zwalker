@@ -238,6 +238,8 @@ class ZMachine:
         # Player tracking - will be detected on first access
         self._player_object: Optional[int] = None
         self._rooms_container: Optional[int] = None
+        self._status_vars: Optional[Tuple[int, int]] = None
+        self._inform_location: Optional[int] = None
 
         # UNDO support: snapshots taken by save_undo, restored by restore_undo.
         # Each entry is (GameState, store_var_of_save_undo_instruction).
@@ -922,11 +924,11 @@ class ZMachine:
             return False
         return self.get_object_parent(obj_num) == rooms_container
 
-    def _inform_player(self, objects):
-        """Recognize the active actor even when a story replaces the self object."""
+    def _inform_layout(self, objects):
+        """Infer the actor and the index of the location/score/turns triple."""
         if (self.header.version < 5 or not objects or self.get_object_name(1) != "Class"
                 or self.header.globals + 128 > self.header.static_memory):
-            return None
+            return None, None
         words = [self._read_global(i + 16) for i in range(64)]
         # Inform 7 stores two copies of the actor/location pair six words
         # apart. Require agreement with the live object tree as well.
@@ -935,7 +937,15 @@ class ZMachine:
             if (actor in objects and room in objects and room > 4
                     and words[i+6:i+8] == [actor, room]
                     and self.get_object_parent(actor) == room):
-                return actor
+                # Earlier Inform 7 libraries repeat the location ten slots
+                # later. In 6M62 the object count precedes the status area.
+                if words[1] == len(objects) and words[13] == room:
+                    return actor, 13
+                if words[0] == len(objects):
+                    for offset in (1, 2):
+                        if words[offset] == words[offset+10] == room:
+                            return actor, offset
+                return actor, None
         # Inform 6 permits application globals before the library globals.
         # Locate the object count and interpreter flags after the three
         # status words. The player variable shifts across library releases.
@@ -944,10 +954,10 @@ class ZMachine:
                 continue
             room = words[i-3]
             if room in objects and room > 4:
-                for actor in words[i+15:i+17]:
+                for actor in words[i+15:i+20]:
                     if actor in objects and self.get_object_parent(actor) == room:
-                        return actor
-        return None
+                        return actor, i-3
+        return None, None
 
     def detect_player_object(self) -> Optional[int]:
         """
@@ -964,7 +974,7 @@ class ZMachine:
             return self._player_object
 
         objects = self.object_numbers()
-        actor = self._inform_player(objects)
+        actor, _ = self._inform_layout(objects)
         if actor:
             self._player_object = actor
             return actor
@@ -1025,6 +1035,15 @@ class ZMachine:
 
         We try both methods and return a valid-looking room.
         """
+        # Inform can reserve globals before the status triple. The first
+        # global can name a different object (e.g. a wall in Deephome).
+        if self.header.version >= 5 and self._status_vars is None:
+            self._score_vars()
+        if self._inform_location is not None:
+            location = self._read_global(self._inform_location)
+            if location:
+                return location
+
         # Method 1: Infocom convention - global 0 is the room
         room = self.read_word(self.header.globals)
         if 0 < room < 1000 and not (room <= 4 and self.get_object_name(1) == "Class"):
@@ -1107,8 +1126,31 @@ class ZMachine:
 
     def _score_vars(self) -> tuple:
         """(score_var, turns_var) for this game (usually the standard 17, 18)."""
+        if self._status_vars is not None:
+            return self._status_vars
         serial = (self.header.serial or "").strip()
-        return self._SCORE_VAR_OVERRIDES.get((serial, self.header.release), (17, 18))
+        # The 1996 release of Reverberations predates the Class layout.
+        # Several competition entries share its release number and serial.
+        # Its final status line reports 50 points in 72 turns.
+        if (serial, self.header.release, self.header.checksum) == ("961015", 1, 0x64AE):
+            self._inform_location = 30
+            self._status_vars = (31, 32)
+            return self._status_vars
+        known = self._SCORE_VAR_OVERRIDES.get((serial, self.header.release))
+        if known:
+            return known
+        # Cache only variable numbers. A read_char prologue can run before
+        # the player enters the first room and before the globals are ready.
+        if self.header.version >= 5 and self.get_object_name(1) == "Class":
+            _, offset = self._inform_layout(self.object_numbers())
+            if offset is not None:
+                self._inform_location = 16 + offset
+                self._status_vars = (17 + offset, 18 + offset)
+            elif self.waiting_for_input and self.pending_input and self.pending_input.text_buffer:
+                self._status_vars = (17, 18)
+        else:
+            self._status_vars = (17, 18)
+        return self._status_vars or (17, 18)
 
     def get_score(self) -> int:
         """Current score (signed; score can go negative in some games)."""

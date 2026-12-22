@@ -4,18 +4,80 @@
   "walkthrough": "walkthroughs/reverb_verified_50.txt",
   "solver": "replay+seed",
   "directives": {
+    "MAX_SCORE": "50",
     "WIN_TEXT": "You Rule!\\s+The game's totally over"
   },
   "literal": false,
   "rng_seed": 1,
-  "score": 3,
-  "max_score": null,
+  "score": 50,
+  "max_score": 50,
   "won": true,
   "died": false,
   "win_text_seen": true,
-  "turns": 4,
+  "turns": 72,
   "num_commands": 72,
-  "score_timeline": [],
+  "score_timeline": [
+    {
+      "step": 10,
+      "command": "search pizza",
+      "score": 2
+    },
+    {
+      "step": 11,
+      "command": "show file to district attorney",
+      "score": 7
+    },
+    {
+      "step": 23,
+      "command": "get file",
+      "score": 10
+    },
+    {
+      "step": 24,
+      "command": "jump out window",
+      "score": 15
+    },
+    {
+      "step": 29,
+      "command": "jump",
+      "score": 20
+    },
+    {
+      "step": 40,
+      "command": "put bomb in sewer",
+      "score": 25
+    },
+    {
+      "step": 45,
+      "command": "spray thug",
+      "score": 30
+    },
+    {
+      "step": 52,
+      "command": "get rope",
+      "score": 32
+    },
+    {
+      "step": 59,
+      "command": "show box to guard",
+      "score": 35
+    },
+    {
+      "step": 66,
+      "command": "jump",
+      "score": 40
+    },
+    {
+      "step": 67,
+      "command": "break glass with hammer",
+      "score": 43
+    },
+    {
+      "step": 71,
+      "command": "hit floor with axe",
+      "score": 50
+    }
+  ],
   "commands": [
     "x counter",
     "read note",

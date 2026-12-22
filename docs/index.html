@@ -366,7 +366,7 @@
                     <td>V5</td>
                     <td class="status-pass">Win (unscored)</td>
                     <td class="status-pass">Yes</td>
-                    <td>0</td>
+                    <td>172</td>
                     <td>185</td>
                     <td>1</td>
                     <td><a href="solutions/allroads_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/allroads_verified_win.txt" class="walkthrough-link">Text</a></td>
@@ -396,7 +396,7 @@
                     <td>V8</td>
                     <td class="status-pass">Win (unscored)</td>
                     <td class="status-pass">Yes</td>
-                    <td>67</td>
+                    <td>277</td>
                     <td>277</td>
                     <td>1</td>
                     <td><a href="solutions/castle_adventure_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/castle_adventure_verified_win.txt" class="walkthrough-link">Text</a></td>
@@ -416,7 +416,7 @@
                     <td>V8</td>
                     <td class="status-pass">Win (unscored)</td>
                     <td class="status-pass">Yes</td>
-                    <td>89</td>
+                    <td>29</td>
                     <td>30</td>
                     <td>1</td>
                     <td><a href="solutions/coldiron_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/coldiron_verified_win.txt" class="walkthrough-link">Text</a></td>
@@ -444,9 +444,9 @@
                 <tr>
                     <td>Deephome</td>
                     <td>V5</td>
-                    <td class="status-pass">Win (unscored)</td>
+                    <td class="status-pass">300/300</td>
                     <td class="status-pass">Yes</td>
-                    <td>11</td>
+                    <td>315</td>
                     <td>315</td>
                     <td>1</td>
                     <td><a href="solutions/deephome_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/deephome_verified_300.txt" class="walkthrough-link">Text</a></td>
@@ -594,9 +594,9 @@
                 <tr>
                     <td>Reverberations</td>
                     <td>V5</td>
-                    <td class="status-pass">Win (unscored)</td>
+                    <td class="status-pass">50/50</td>
                     <td class="status-pass">Yes</td>
-                    <td>4</td>
+                    <td>72</td>
                     <td>72</td>
                     <td>1</td>
                     <td><a href="solutions/reverb_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/reverb_verified_50.txt" class="walkthrough-link">Text</a></td>
@@ -696,7 +696,7 @@
                     <td>V8</td>
                     <td class="status-pass">Win (unscored)</td>
                     <td class="status-pass">Yes</td>
-                    <td>0</td>
+                    <td>434</td>
                     <td>438</td>
                     <td>1</td>
                     <td><a href="solutions/dreamhold_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/dreamhold_verified_win.txt" class="walkthrough-link">Text</a></td>
@@ -844,11 +844,10 @@
                clocks and the Cutthroats/Deadline/Suspect clocks are their real-time
                game clocks; Wishbringer and Cutthroats are V3 "time" games whose true
                score lives in their own globals; Trinity's V4 SCORE/MOVES globals are
-               mapped per build. "Win (unscored)" rows are verified by the game's true
-               ending text; some are genuinely scoreless, others are internally scored
-               and reach the documented max — Deephome 300/300, Reverberations 50/50,
-               All Quiet on the Library Front 30/30 — but keep the score in a global
-               the interpreter doesn't sample, so the ending text is the check.)</p>
+               mapped per build. ZWalker checks the final text and score for
+               Deephome and Reverberations. Rows with "Win (unscored)" use
+               the final text. Some games have no score. Others report the
+               score in the text, such as All Quiet on the Library Front.)</p>
             <pre><code># reproduce locally
 python3 scripts/replay_solve.py games/zcode/905.z5 walkthroughs/905_verified_win.txt --seeds 2
 python3 scripts/replay_solve.py games/zcode/amfv.z4 walkthroughs/amfv_verified_win.txt --seeds 2

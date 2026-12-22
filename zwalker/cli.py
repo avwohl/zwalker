@@ -4,11 +4,12 @@ zwalker CLI - Automated walkthrough generator for Z-machine games
 """
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 from .zmachine import ZMachine, ZMachineError
-from .replay import load_commands, save_solution, solve
+from .replay import load_commands, normalize, save_solution, solve, story_id
 from .search import search
 from .walker import GameWalker
 
@@ -230,14 +231,31 @@ def cmd_play(args):
 def cmd_solve(args):
     """Find a command sequence and verify the result in a new VM."""
     inputs = [args.game]
+    data = args.game.read_bytes()
+    prefix = ()
+    if args.prefix:
+        inputs.append(args.prefix)
+        prefix = load_commands(args.prefix)
+        if not prefix:
+            raise ValueError("The prefix must contain at least one command")
+        if args.prefix.suffix == ".json":
+            record = json.loads(args.prefix.read_text(encoding="utf-8"))
+            if "story_sha256" in record and record["story_sha256"] != story_id(data):
+                raise ValueError("The prefix belongs to a different story file")
+            if "rng_seed" in record and record["rng_seed"] != args.seed:
+                raise ValueError("Set --seed to the seed in the prefix")
+            if record.get("literal") is False:
+                prefix = [normalize(command) for command in prefix]
     if args.commands:
         inputs.append(args.commands)
     if args.out and args.out.resolve() in [p.resolve() for p in inputs]:
         raise ValueError("Choose an output file separate from the inputs")
     result = search(
-        args.game.read_bytes(), seed=args.seed, max_depth=args.max_depth,
+        data, seed=args.seed, max_depth=args.max_depth,
+        prefix=prefix,
         max_attempts=args.max_attempts, win_text=args.win_text,
         max_score=args.max_score, exact=args.exact, strategy=args.strategy,
+        track_progress=args.track_progress,
         commands=load_commands(args.commands) if args.commands else None,
     )
     print(f"{result.attempts} attempts, {result.states} states, {result.faults} VM errors")
@@ -247,9 +265,9 @@ def cmd_solve(args):
     best = result.solution
     print(f"Verified {len(best['commands'])} commands at seed {best['seed']}")
     for cmd in best["commands"]:
-        print(cmd)
+        print("[space]" if cmd == " " else cmd)
     if args.out:
-        save_solution(args.out, args.game, best)
+        save_solution(args.out, args.game, best, walkthrough=args.prefix)
         print(f"Saved {args.out}")
     return 0
 
@@ -276,9 +294,12 @@ def main():
     search_parser.add_argument("--win-text", help="Regular expression for the victory text")
     search_parser.add_argument("--max-score", type=int, help="Required final score")
     search_parser.add_argument("--commands", type=Path, help="Use only the actions in a file, one per line")
+    search_parser.add_argument("--prefix", type=Path, help="Run fixed commands before novelty or fast search")
     search_parser.add_argument("--strategy", choices=("standard", "novelty", "fast"), default="standard",
                                help="Prioritize new rooms and object changes with novelty or fast. Fast requires Jericho.")
     search_parser.add_argument("--exact", action="store_true", help="Keep distinct timers, input buffers and RNG states")
+    search_parser.add_argument("--track-progress", action="store_true",
+                               help="Track object properties and puzzle flags with novelty or fast")
     search_parser.set_defaults(func=cmd_solve)
 
     replay_parser = subparsers.add_parser("replay", help="Check a text or JSON walkthrough")

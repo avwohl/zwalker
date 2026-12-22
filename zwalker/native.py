@@ -40,6 +40,9 @@ class NativeEngine:
         # Jericho saves the suspended opcode. 0xf6 is VAR:22 (read_char).
         return self.state[6] == 0xf6
 
+    def prompt(self):
+        return self.state[2], self.needs_key()
+
     def restore(self, state):
         self.native.set_state(state)
         self.state = state

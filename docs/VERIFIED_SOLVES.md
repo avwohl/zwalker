@@ -16,15 +16,15 @@ Each replay must pass the win test for the story.
 | Adventure (Colossal Cave) | V3 | 350/350 | ✅ | 290 | 289 | 3 | [JSON](../solutions/advent_verified.json) | [Text](../walkthroughs/advent_verified_350.txt) |
 | Adventureland | V5 | 100/100 | ✅ | 146 | 146 | 3 | [JSON](../solutions/adventureland_verified.json) | [Text](../walkthroughs/adventureland_verified_100.txt) |
 | All Quiet on the Library Front | V5 | Win (unscored) | ✅ | 1 | 37 | 1 | [JSON](../solutions/library_verified.json) | [Text](../walkthroughs/library_verified_win.txt) |
-| All Roads | V5 | Win (unscored) | ✅ | 0 | 185 | 1 | [JSON](../solutions/allroads_verified.json) | [Text](../walkthroughs/allroads_verified_win.txt) |
+| All Roads | V5 | Win (unscored) | ✅ | 172 | 185 | 1 | [JSON](../solutions/allroads_verified.json) | [Text](../walkthroughs/allroads_verified_win.txt) |
 | Balances | V5 | 51/51 | ✅ | 123 | 124 | 1 | [JSON](../solutions/balances_verified.json) | [Text](../walkthroughs/balances_verified_51.txt) |
 | Ballyhoo | V3 | 200/200 | ✅ | 413 | 415 | 1 | [JSON](../solutions/ballyhoo_verified.json) | [Text](../walkthroughs/ballyhoo_verified_200.txt) |
-| Castle Adventure! | V8 | Win (unscored) | ✅ | 67 | 277 | 1 | [JSON](../solutions/castle_adventure_verified.json) | [Text](../walkthroughs/castle_adventure_verified_win.txt) |
+| Castle Adventure! | V8 | Win (unscored) | ✅ | 277 | 277 | 1 | [JSON](../solutions/castle_adventure_verified.json) | [Text](../walkthroughs/castle_adventure_verified_win.txt) |
 | Cloak of Darkness | V3 | Win (unscored) | ✅ | 4 | 5 | 1 | [JSON](../solutions/cloak_verified.json) | [Text](../walkthroughs/cloak_verified_win.txt) |
-| Cold Iron | V8 | Win (unscored) | ✅ | 89 | 30 | 1 | [JSON](../solutions/coldiron_verified.json) | [Text](../walkthroughs/coldiron_verified_win.txt) |
+| Cold Iron | V8 | Win (unscored) | ✅ | 29 | 30 | 1 | [JSON](../solutions/coldiron_verified.json) | [Text](../walkthroughs/coldiron_verified_win.txt) |
 | Cutthroats | V3 | 250/250 | ✅ | 416 (clock) | 264 | 1 | [JSON](../solutions/cutthroats_verified.json) | [Text](../walkthroughs/cutthroats_verified_250.txt) |
 | Deadline | V3 | Win (unscored) | ✅ | 10 (clock) | 129 | 1 | [JSON](../solutions/deadline_verified.json) | [Text](../walkthroughs/deadline_verified_win.txt) |
-| Deephome | V5 | Win (unscored) | ✅ | 11 | 315 | 1 | [JSON](../solutions/deephome_verified.json) | [Text](../walkthroughs/deephome_verified_300.txt) |
+| Deephome | V5 | 300/300 | ✅ | 315 | 315 | 1 | [JSON](../solutions/deephome_verified.json) | [Text](../walkthroughs/deephome_verified_300.txt) |
 | Detective | V5 | 360/360 | ✅ | 45 | 45 | 1 | [JSON](../solutions/detective_verified.json) | [Text](../walkthroughs/detective_verified_360.txt) |
 | Enchanter | V3 | 400/400 | ✅ | 300 | 206 | 1 | [JSON](../solutions/enchanter_verified.json) | [Text](../walkthroughs/enchanter_verified_400.txt) |
 | Hollywood Hijinx | V3 | 150/150 | ✅ | 395 | 394 | 1 | [JSON](../solutions/hollywood_verified.json) | [Text](../walkthroughs/hollywood_verified_150.txt) |
@@ -39,7 +39,7 @@ Each replay must pass the win test for the story.
 | Pick Up the Phone Booth and Dye | V5 | 20/20 | ✅ | 4 | 4 | 1 | [JSON](../solutions/pick_up_the_phone_booth_and_dye_verified.json) | [Text](../walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt) |
 | Planetfall | V3 | 80/80 | ✅ | 5165 (GST) | 444 | 1 | [JSON](../solutions/planetfall_verified.json) | [Text](../walkthroughs/planetfall_verified_80.txt) |
 | Plundered Hearts | V3 | 25/25 | ✅ | 192 | 186 | 1 | [JSON](../solutions/plundered_verified.json) | [Text](../walkthroughs/plundered_verified_25.txt) |
-| Reverberations | V5 | Win (unscored) | ✅ | 4 | 72 | 1 | [JSON](../solutions/reverb_verified.json) | [Text](../walkthroughs/reverb_verified_50.txt) |
+| Reverberations | V5 | 50/50 | ✅ | 72 | 72 | 1 | [JSON](../solutions/reverb_verified.json) | [Text](../walkthroughs/reverb_verified_50.txt) |
 | Shade | V5 | Win (unscored) | ✅ | 124 | 126 | 1 | [JSON](../solutions/shade_verified.json) | [Text](../walkthroughs/shade_verified_win.txt) |
 | Sorcerer | V3 | 400/400 | ✅ | 390 | 234 | 2 | [JSON](../solutions/sorcerer_verified.json) | [Text](../walkthroughs/sorcerer_verified_400.txt) |
 | Spellbreaker | V3 | 600/600 | ✅ | 531 | 422 | 1 | [JSON](../solutions/spellbreaker_verified.json) | [Text](../walkthroughs/spellbreaker_verified_600.txt) |
@@ -49,7 +49,7 @@ Each replay must pass the win test for the story.
 | Suspended | V3 | Win (unscored) | ✅ | 71 | 72 | 1 | [JSON](../solutions/suspended_verified.json) | [Text](../walkthroughs/suspended_verified_win.txt) |
 | Suveh Nux | V5 | Win (unscored) | ✅ | 0 | 102 | 1 | [JSON](../solutions/suveh_nux_verified.json) | [Text](../walkthroughs/suveh_nux_verified_win.txt) |
 | The Acorn Court | V5 | 30/30 | ✅ | 18 | 18 | 1 | [JSON](../solutions/acorncourt_verified.json) | [Text](../walkthroughs/acorncourt_verified_30.txt) |
-| The Dreamhold | V8 | Win (unscored) | ✅ | 0 | 438 | 1 | [JSON](../solutions/dreamhold_verified.json) | [Text](../walkthroughs/dreamhold_verified_win.txt) |
+| The Dreamhold | V8 | Win (unscored) | ✅ | 434 | 438 | 1 | [JSON](../solutions/dreamhold_verified.json) | [Text](../walkthroughs/dreamhold_verified_win.txt) |
 | The Edifice | V5 | Win (unscored) | ✅ | 136 | 142 | 1 | [JSON](../solutions/edifice_verified.json) | [Text](../walkthroughs/edifice_verified_win.txt) |
 | The Hitchhiker's Guide to the Galaxy | V3 | 400/400 | ✅ | 521 | 466 | 1 | [JSON](../solutions/hhgg_verified.json) | [Text](../walkthroughs/hhgg_verified_400.txt) |
 | The Jewel of Knowledge | V5 | 90/90 | ✅ | 246 | 248 | 1 | [JSON](../solutions/jewel_verified.json) | [Text](../walkthroughs/jewel_verified_90.txt) |
@@ -77,7 +77,7 @@ Each replay must pass the win test for the story.
   ZWalker reads scores from the game variables `GSCORE` and `RATING`.
   In V4, Trinity has different addresses for `SCORE` and `MOVES` in each build.
 - A zero turn count can indicate an unknown address for the move counter.
-  Examples include Suveh Nux, The Dreamhold and 9:05.
+  Examples include Suveh Nux and 9:05.
 - The Stationfall and Suspect routes start with a restart.
   A fixed seed makes the initial clock repeatable.
 
@@ -87,10 +87,15 @@ The label "Win (unscored)" indicates a check for the text in `#% WIN_TEXT`.
 Some games have no score. Examples include 9:05, Photopia, Shade, A Mind Forever
 Voyaging, The Witness, Moonmist, Suspended and Wearing the Claw.
 
-Other games store a score at an address unknown to ZWalker. The game text
-shows the maximum score for Deephome (300/300), Reverberations (50/50) and
-All Quiet on the Library Front (30/30). Leather Goddesses of Phobos selects
-a random maximum and prints "N out of N". The route headers document the scores.
+The score checks for Deephome and Reverberations require full points and
+the final text. The two releases of Reverberations use different locations
+for the score. At seed 2, Deephome gives 300 points in both interpreters.
+ZWalker reports 308 turns and `dfrotz` reports 312 turns. At seed 1, the
+Eranti kills the player in `dfrotz`. The stored seed 1 route wins in ZWalker.
+
+All Quiet on the Library Front reports 30 points out of 30 in the text.
+Leather Goddesses of Phobos selects a random maximum and prints "N out of N".
+The route headers document the scores.
 
 ## Reproduce the results
 
@@ -111,7 +116,7 @@ python3 scripts/replay_solve.py games/zcode/library.z5 walkthroughs/library_veri
 # -> library_verified_win.txt: VERIFIED 1/None at seed 1 | 37 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/allroads.z5 walkthroughs/allroads_verified_win.txt --seeds 2
-# -> allroads_verified_win.txt: VERIFIED 36/None at seed 1 | 185 cmds | died=False | won=True
+# -> allroads_verified_win.txt: VERIFIED 0/None at seed 1 | 185 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/balances.z5 walkthroughs/balances_verified_51.txt --seeds 2
 # -> balances_verified_51.txt: VERIFIED 51/51 at seed 1 | 124 cmds | died=False | won=True
@@ -135,7 +140,7 @@ python3 scripts/replay_solve.py games/zcode/deadline.z3 walkthroughs/deadline_ve
 # -> deadline_verified_win.txt: VERIFIED 13/None at seed 1 | 129 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/deephome.z5 walkthroughs/deephome_verified_300.txt --seeds 2
-# -> deephome_verified_300.txt: VERIFIED 10/None at seed 1 | 315 cmds | died=False | won=True
+# -> deephome_verified_300.txt: VERIFIED 300/300 at seed 1 | 315 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/detective.z5 walkthroughs/detective_verified_360.txt --seeds 2
 # -> detective_verified_360.txt: VERIFIED 360/360 at seed 1 | 45 cmds | died=False | won=True
@@ -180,7 +185,7 @@ python3 scripts/replay_solve.py games/zcode/plundered.z3 walkthroughs/plundered_
 # -> plundered_verified_25.txt: VERIFIED 25/25 at seed 1 | 186 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/reverb.z5 walkthroughs/reverb_verified_50.txt --seeds 2
-# -> reverb_verified_50.txt: VERIFIED 3/None at seed 1 | 72 cmds | died=False | won=True
+# -> reverb_verified_50.txt: VERIFIED 50/50 at seed 1 | 72 cmds | died=False | won=True
 
 python3 scripts/replay_solve.py games/zcode/shade.z5 walkthroughs/shade_verified_win.txt --seeds 2
 # -> shade_verified_win.txt: VERIFIED 0/None at seed 1 | 126 cmds | died=False | won=True
@@ -252,7 +257,5 @@ python3 scripts/replay_solve.py games/zcode/zork_iii.z3 walkthroughs/zork3_verif
 # -> zork3_verified_7.txt: VERIFIED 7/7 at seed 1 | 216 cmds | died=False | won=True
 ```
 
-Beyond the verified solves, the repo carries exploration-grade coverage data: 43 room-mapping
-walkthrough dumps in `games/results/` and 73 batch solver runs in `solutions/`. These map
-rooms and exercise the parser for compiler regression testing — they are **not** complete
-solutions and are labeled accordingly.
+See the [exploration runs](WALKTHROUGHS.html) for room maps and parser tests.
+The verified totals exclude exploration runs.

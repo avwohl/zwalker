@@ -89,6 +89,19 @@
     "sha256": "467fb7c8879a3728c0ecec52b3c100eee2e332b8e70a05a92b81d5c1ad126971",
     "stop": 115
   },
+  "are-you-too-chicken-to-make-a-deal": {
+    "commands": [
+      "yes",
+      "crouch",
+      "yes",
+      "yes",
+      "wait",
+      "wait",
+      "wait",
+      "enter two"
+    ],
+    "sha256": "407b7b88fc6e5fea804a5d3fc0e877886038e72727a2f52847333bd36c401fc0"
+  },
   "assignment": {
     "commands": [
       "put envelope on desk",
@@ -96,6 +109,19 @@
       "mail envelope"
     ],
     "sha256": "f88891e843ba3b6ddb95f76943517f785bc117ac1e27669de151cd918e6d4318"
+  },
+  "azteca-a-timeless-adventure": {
+    "commands": [
+      "north",
+      "up",
+      "north",
+      "north",
+      "switch on lantern",
+      "take obsidian",
+      "north",
+      "push statue"
+    ],
+    "sha256": "5e56bc2a2c0c54dc59bac0db2ceb2c42a3a90ae2ef825ec655a2c974fd4cc9c2"
   },
   "back-to-wakeup": {
     "format": "plain",
@@ -185,6 +211,30 @@
   "bofh-r8-030202": {
     "from_route": "bofh",
     "sha256": "d9abed2d474d115ee177b748a92311611a683e844a53c206a71178eb04d48664"
+  },
+  "bored-ladders": {
+    "commands": [
+      "read jim",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "east",
+      "down",
+      "up",
+      "west",
+      "take all",
+      "east",
+      "down",
+      "unlock bubble with wrapper",
+      "se",
+      "take all",
+      "sw",
+      "climb ladders",
+      "drop typewrite"
+    ],
+    "sha256": "0336ab7b8f3138c1731d9a73668ba8421c4cc84c1eccdc120c5bf06742edee81",
+    "target": "*** You won! ***"
   },
   "burnt-toast": {
     "commands": [
@@ -307,6 +357,40 @@
     "core": "edifice",
     "sha256": "64fb943a82f7541998a10d5b5643babbd778724e1896aca817eeaf104b1d0c26"
   },
+  "elephants-and-the-afterlife-r1": {
+    "commands": [
+      "wait",
+      "wait",
+      "wait",
+      "take peanut",
+      "east",
+      "up",
+      "wait",
+      "wait",
+      "wait",
+      "attack sculpture",
+      "take all",
+      "attack chimney"
+    ],
+    "sha256": "082a321b36f5f31510b9c5eaf23ae14d92be256dbe7df18d87c7b5e432ac57dc"
+  },
+  "elephants-and-the-afterlife-r2": {
+    "commands": [
+      "wait",
+      "wait",
+      "wait",
+      "take peanut",
+      "east",
+      "up",
+      "wait",
+      "wait",
+      "wait",
+      "attack sculpture",
+      "take all",
+      "attack chimney"
+    ],
+    "sha256": "f9602519263f1975d135e98955c35cda49aede194f8d1ad02da8dab9f61e383a"
+  },
   "expedition": {
     "commands": [
       "in",
@@ -388,6 +472,40 @@
     "from_route": "guardian",
     "sha256": "65348d5ad35baef633b2a6746b65709b137d8a41e7d15a8d1e2c602f2aa474a7"
   },
+  "gusss-death": {
+    "commands": [
+      "north",
+      "shoot post",
+      "climb post",
+      "wait",
+      "jump",
+      "open skylight",
+      "down",
+      "shoot guss"
+    ],
+    "sha256": "03b4f0ac551511f5bdcda4c0214fc06831ae1ef56544682935f4af982402a4cb"
+  },
+  "hells-basement": {
+    "commands": [
+      "north",
+      "drop hammer",
+      "south",
+      "push odd-look",
+      "put length on odd-look",
+      "north",
+      "up",
+      "east",
+      "in",
+      "east",
+      "take all",
+      "down",
+      "west",
+      "south",
+      "take all"
+    ],
+    "sha256": "1192d57bd79c04632dfed0e10360c6e13f892b7701a2bb69081fb154cbf429bb",
+    "target": "*** You Won ***"
+  },
   "here-be-dragons": {
     "commands": [
       "east",
@@ -414,6 +532,31 @@
     "max_score": 400,
     "sha256": "88b968cb0ab1f564fa40183e4e5fe93c41157fe7883a802ca31ae3095769acf6",
     "stop": 465
+  },
+  "inherit": {
+    "commands": [
+      "wait",
+      "wait",
+      "down",
+      "what",
+      " ",
+      "north",
+      "east",
+      "east"
+    ],
+    "sha256": "f49c48716a303c7816622ba7a2a34d4e53b2e2e5898f4581814d4c2bd5c41f0f"
+  },
+  "inspiration": {
+    "commands": [
+      "sleep",
+      "read little",
+      "read little",
+      "read little",
+      "read little",
+      "read little",
+      "write"
+    ],
+    "sha256": "1401460df94499a6e544654467662d27f160063f1e1a6774a355bbe9e67becd7"
   },
   "internal": {
     "sha256": "cdfb8151dae0061365a4366a42e62e01b8379a2339b760242557082cd078a98c",
@@ -445,6 +588,60 @@
     "stop": 13,
     "target": "You Win!"
   },
+  "locked-door": {
+    "commands": [
+      "take all",
+      "unlock wooden with iron",
+      "north",
+      "take all"
+    ],
+    "max_score": 1,
+    "sha256": "89939eda935d9165bb6ead99dd4a7bd8af035a52236e71504ff2d0b947454fc2",
+    "target": "Everyone's a winner!"
+  },
+  "locked-door-ii-fair-trade": {
+    "commands": [
+      "take all",
+      "give apple to bob",
+      "ask bob for iron",
+      "unlock wooden with iron",
+      "north",
+      "open glass",
+      "take all"
+    ],
+    "max_score": 2,
+    "sha256": "93b31312e89909b9170169fe3e92dd2f2d5a05d695d669b777cf6b5c91740220",
+    "target": "Everyone's a winner!"
+  },
+  "locked-door-iii-crate-expectations": {
+    "commands": [
+      "east",
+      "in",
+      "take all",
+      "out",
+      "west",
+      "west",
+      "open crate",
+      "take all",
+      "east",
+      "give apple to bob",
+      "ask bob for iron",
+      "unlock wooden with iron",
+      "north",
+      "open glass",
+      "take all"
+    ],
+    "max_score": 3,
+    "sha256": "bd7c8b07ea5a91e4edf606543c1bce55c024db12533162d92a343689660e1887",
+    "target": "Everyone's a winner!"
+  },
+  "locked-door-iv-safety-in-numbers": {
+    "max_score": 6,
+    "prefix_length": 27,
+    "sha256": "cfee3ace6d85fc3d5d44b72d0fd1302c31e64b0700a80a8a2360b316ba57f8fe",
+    "target": "Everyone's a winner!",
+    "walkthrough": "locked-door-iv-safety-in-numbers.txt"
+  },
   "lostpig-comp": {
     "format": "plain",
     "guide": "games/competition2007/zcode/lostpig/walkthru.txt",
@@ -473,6 +670,18 @@
       "lose"
     ],
     "sha256": "814fdffac2e83bc8a3b23a52c7f89b7d21bf7709eecbfffb6cb27c94a6fa1001"
+  },
+  "nostradamuss-onion-sandwich": {
+    "commands": [
+      "push button",
+      "east",
+      "west",
+      "search counter",
+      "east",
+      "nw",
+      "give onion to nostramda"
+    ],
+    "sha256": "a55538eeb7bf7541435c4a337dc50861dc0817454ae40d4765e4729edc0d9e28"
   },
   "onnoef": {
     "commands": [
@@ -578,6 +787,39 @@
     "core": "reverb",
     "sha256": "7a70e0800dcd6e5ce13978723eb5112e67b9f7bfe99fe118e74991ff6216d00c"
   },
+  "rowr": {
+    "commands": [
+      "wait",
+      "se",
+      " ",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "take all",
+      " ",
+      "read stuff",
+      "put egg on dnanalyzer",
+      "pull button",
+      " ",
+      "take all"
+    ],
+    "sha256": "b2e89eae5e59e49ab6a9dd64c8dc6bc327fdbc7184b8feaaa93a3b56b53eb9db"
+  },
+  "samurai-tea-room": {
+    "commands": [
+      "attack bread",
+      "take all",
+      "put bread in toaster",
+      "switch on toaster",
+      "wait",
+      "wait",
+      "take toast",
+      "give toast to master"
+    ],
+    "sha256": "fbe3f342ee6b1eb9bc818076215ce4b289b03713959bc19c7b64fffd5713c2c3"
+  },
   "sarvegne": {
     "format": "plain",
     "guide": "solutions/french/sarvegne-solution.rec",
@@ -605,6 +847,21 @@
     "core": "sorcerer",
     "sha256": "8f8522b06a97414d9f682a6c531cdf868b53518693429310a4089446b6012654",
     "target": "Here ends the second chapter of the Enchanter saga"
+  },
+  "soul-searching": {
+    "commands": [
+      "east",
+      "kiss woman",
+      "west",
+      "west",
+      "give soul to rorik",
+      "drop letter",
+      "east",
+      "south",
+      "take all",
+      "eat superego"
+    ],
+    "sha256": "513d6ad0df793bd3d6d89a2b3f1688f0bbc79b9f7ed74bf852c3f82de7f4f099"
   },
   "spelunkers-quest": {
     "format": "plain",
@@ -725,12 +982,41 @@
     ],
     "sha256": "f324ebe68e3aa0be611d569f9f85f1430c73c97af9985457f3bb93e52835d9cb"
   },
+  "the-epitome-of-toastlessness": {
+    "commands": [
+      " ",
+      "drop toast",
+      "eat toast"
+    ],
+    "sha256": "b697b112fd4df58d990affa70f170c1f9bed06932f99c98cba39b6c7651c9fb7"
+  },
+  "the-great": {
+    "commands": [
+      "east",
+      "yes",
+      "no"
+    ],
+    "sha256": "7092267b5751a1cab264d8690d9f8eee15ef75f6355915ccf6d6b594abb18c63"
+  },
   "the-house": {
     "commands": [
       "open front",
       "enter front"
     ],
     "sha256": "f8503f686d9c5fe2490ded4645e0cedfd5ad9f2366efc7ef182c3074e89834a7"
+  },
+  "the-lake": {
+    "commands": [
+      "drop book",
+      "take all",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "pee on meteor",
+      "take all"
+    ],
+    "sha256": "c1fa175446185d68c1f75f863093e8765df6672600135a6e22d07a3eb95f1ce3"
   },
   "the-minimalist-game": {
     "commands": [
@@ -817,6 +1103,22 @@
       "drink milkshake"
     ],
     "sha256": "52c1651ad8fa97ab93ecd76bf7c089b7e8d2a9d7d689455e795731cbc67d4241"
+  },
+  "tooth-ow-zunden-too": {
+    "commands": [
+      "take all",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "east",
+      "south"
+    ],
+    "sha256": "72419eafb04df157e759967548f0b87b3132a7a42ca614479f174747a726859b"
   },
   "tower-of-the-elephant": {
     "format": "plain",

@@ -636,6 +636,8 @@ def win_report(registered, output):
             spec = registry.get(name, {})
             if "core" in spec or "from_route" in spec or "derived_from" in spec:
                 track = "other release"
+            elif "prefix_length" in spec:
+                track = "assisted search"
             else:
                 track = "archive search" if "commands" in spec or spec.get("unguided") else "archive guide"
         record = path.relative_to(REPO) if REPO in path.parents else path

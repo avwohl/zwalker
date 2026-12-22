@@ -133,6 +133,10 @@ def test_archive_replay_detects_mismatch_and_distinguishes_endings(tmp_path, mon
     assert routes.replay(job)[0] == "win"
     record = json.loads((job[-1] / f"{digest}.json").read_text())
     assert record["story_sha256"] == digest and record["won"]
+    spec["max_score"] = 101
+    assert routes.replay(job)[0] == "failed"
+    spec["max_score"] = 100
+    assert routes.replay(job)[0] == "win"
     file.write_bytes(BOOTH + b"\0")
     assert routes.replay(job)[0] == "failed"
 
@@ -146,7 +150,8 @@ def test_archive_registry_has_unique_digests_and_known_routes():
         assert re.fullmatch("[0-9a-f]{64}", spec["sha256"])
         assert sum(k in spec for k in ("commands", "walkthrough", "core", "guide")) == 1
         if "commands" in spec:
-            assert spec["commands"] and all(playable(s.split()[0]) for s in spec["commands"])
+            assert spec["commands"] and all(s == " " or (s.split() and playable(s.split()[0]))
+                                            for s in spec["commands"])
         elif "core" in spec:
             commands, directives, seed, literal, path = routes.route_data(spec)
             assert commands and directives and seed and (corpus.REPO / path).exists()
@@ -226,3 +231,32 @@ def test_scout_requires_a_win_after_input_and_independent_replay(tmp_path, monke
                         lambda _, trial, folder: banner if len(trial) == 2 else ">")
     assert search_archive.scout(job) == "verified"
     assert (job[-1] / f"{digest}.json").is_file()
+
+
+def test_independent_confirmation_requires_a_new_win_and_no_death(monkeypatch):
+    def check(opening, ending):
+        responses = iter((opening, ending))
+        monkeypatch.setattr(search_archive, "stream", lambda *_: next(responses))
+        return search_archive.confirm_dfrotz(Path("game.z5"), ["take key"])
+
+    win = "*** You have won ***"
+    assert check("Welcome", win)
+    assert check("Do you want to win?\n>>", "Do you want to win?\n>>    " + win)
+    assert not check(">>  " + win, win)
+    assert not check(win, win)
+    assert not check("Welcome", "*** The End ***")
+    assert not check("Welcome", "*** You have died ***\n" + win)
+
+
+def test_failed_second_interpreter_cannot_save_a_candidate(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    story = tmp_path / "game.z5"
+    story.write_bytes(BOOTH)
+    result = SimpleNamespace(solution={"commands": ["take booth"]}, attempts=2, states=2)
+    monkeypatch.setattr(search_archive, "story_path", lambda *_: story)
+    monkeypatch.setattr(search_archive, "search", lambda *_args, **_kwargs: result)
+    monkeypatch.setattr(search_archive, "confirm_dfrotz", lambda *_: False)
+    job = story_id(BOOTH), {}, 10, 4, tmp_path, True, True
+    assert search_archive.scout_progress(job) == ("unconfirmed (dfrotz)", 2, 2, 0)
+    assert not list(tmp_path.glob("*.json"))

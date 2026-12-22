@@ -7,7 +7,7 @@
 Use the results to test interpreters and the [Zorkie](https://github.com/avwohl/zorkie) and [z2js](https://github.com/avwohl/z2js) compilers.
 
 The core suite checks 52 published stories and 31 source builds.
-The [expanded collection](docs/CORPUS.md) adds 143 wins for **226 verified builds**.
+The [expanded collection](docs/CORPUS.md) adds 164 wins for **247 verified builds**.
 See [Search and replay](docs/SEARCH.md) for examples, limits and test results.
 
 ## Installation

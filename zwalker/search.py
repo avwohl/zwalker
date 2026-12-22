@@ -11,10 +11,13 @@ from .grammar import WORD, patterns, playable
 from .replay import boot, command, is_death, verify
 from .zmachine import ZMachine, ZMachineError
 
-# Neither a high score nor an arbitrary banner establishes a victory.
+# Accept a generic Inform ending only with a final, positive, perfect score.
+PERFECT_END = (r"^\s*\*{3,}\s*the end[.!]?\s*\*{3,}\s+"
+               r"in that game you scored (?P<points>[1-9]\d*) out of a possible (?P=points)\b")
 VICTORY = (r"(?im)(?:^\s*\*{3,}\s*(?:you (?:have )?won|you win|victory)[.!]?\s*\*{3,}"
            r'|^you (?:win|have won)[.!]\s*$'
-           r'|["“]you (?:win|have won)[.!]["”]\s*Are you sure you want to quit\?)')
+           r'|["“]you (?:win|have won)[.!]["”]\s*Are you sure you want to quit\?|'
+           + PERFECT_END + ")")
 LOSS = re.compile(r"\*{3,}[^*\n]*\b(?:lost|lose|dead|died|captured|failed|defeated)\b", re.I)
 DIRECTIONS = ("north", "south", "east", "west", "up", "down",
               "ne", "nw", "se", "sw", "in", "out")
@@ -209,7 +212,8 @@ def _key(vm, small, exact):
 
 
 def search(data, *, seed=1, max_depth=12, max_attempts=3000, win_text=None,
-           max_score=None, commands=None, exact=False, strategy="standard"):
+           max_score=None, commands=None, exact=False, strategy="standard",
+           track_progress=False, prefix=()):
     """Search snapshots and replay each candidate victory on a fresh VM."""
     if max_depth < 1 or max_attempts < 1:
         raise ValueError("Depth and attempt limits must be positive")
@@ -225,12 +229,19 @@ def search(data, *, seed=1, max_depth=12, max_attempts=3000, win_text=None,
             directives["WIN_TEXT_SUFFICIENT"] = "1"
     if max_score is not None:
         directives["MAX_SCORE"] = max_score
+    if track_progress and strategy == "standard":
+        raise ValueError("Use --track-progress with novelty or fast.")
+    if prefix and strategy == "standard":
+        raise ValueError("Use --prefix with novelty or fast.")
+    if len(prefix) > min(max_attempts, max_depth):
+        raise ValueError("The prefix exceeds the depth or attempt limit.")
     if strategy != "standard":
         if strategy not in ("novelty", "fast") or exact:
             raise ValueError("Use standard, novelty or fast. Only standard supports --exact.")
         from .novelty import search_progress
         return search_progress(data, seed=seed, fast=strategy == "fast", directives=directives,
-                               max_depth=max_depth, max_attempts=max_attempts, commands=commands)
+                               max_depth=max_depth, max_attempts=max_attempts, commands=commands,
+                               track_progress=track_progress, prefix=prefix)
     vm, banner = boot(data, seed, ProbeVM)
     result = SearchResult()
     generator = Commands(vm)

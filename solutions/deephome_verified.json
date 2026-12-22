@@ -4,22 +4,298 @@
   "walkthrough": "walkthroughs/deephome_verified_300.txt",
   "solver": "replay+seed",
   "directives": {
+    "MAX_SCORE": "300",
     "WIN_TEXT": "\\*\\*\\* You have won \\*\\*\\*"
   },
   "literal": false,
   "rng_seed": 1,
-  "score": 10,
-  "max_score": null,
+  "score": 300,
+  "max_score": 300,
   "won": true,
   "died": false,
   "win_text_seen": true,
-  "turns": 11,
+  "turns": 315,
   "num_commands": 315,
   "score_timeline": [
     {
-      "step": 6,
-      "command": "wear shield",
+      "step": 0,
+      "command": "push mountain",
+      "score": 6
+    },
+    {
+      "step": 1,
+      "command": "sw",
+      "score": 7
+    },
+    {
+      "step": 7,
+      "command": "sw",
+      "score": 8
+    },
+    {
+      "step": 13,
+      "command": "s",
+      "score": 9
+    },
+    {
+      "step": 14,
+      "command": "ne",
       "score": 10
+    },
+    {
+      "step": 16,
+      "command": "e",
+      "score": 11
+    },
+    {
+      "step": 18,
+      "command": "w",
+      "score": 12
+    },
+    {
+      "step": 21,
+      "command": "s",
+      "score": 13
+    },
+    {
+      "step": 22,
+      "command": "e",
+      "score": 14
+    },
+    {
+      "step": 24,
+      "command": "w",
+      "score": 15
+    },
+    {
+      "step": 26,
+      "command": "s",
+      "score": 16
+    },
+    {
+      "step": 28,
+      "command": "w",
+      "score": 17
+    },
+    {
+      "step": 29,
+      "command": "s",
+      "score": 18
+    },
+    {
+      "step": 31,
+      "command": "w",
+      "score": 19
+    },
+    {
+      "step": 33,
+      "command": "n",
+      "score": 20
+    },
+    {
+      "step": 35,
+      "command": "w",
+      "score": 21
+    },
+    {
+      "step": 36,
+      "command": "w",
+      "score": 22
+    },
+    {
+      "step": 41,
+      "command": "e",
+      "score": 23
+    },
+    {
+      "step": 42,
+      "command": "se",
+      "score": 24
+    },
+    {
+      "step": 46,
+      "command": "s",
+      "score": 25
+    },
+    {
+      "step": 47,
+      "command": "sw",
+      "score": 26
+    },
+    {
+      "step": 49,
+      "command": "s",
+      "score": 27
+    },
+    {
+      "step": 50,
+      "command": "s",
+      "score": 28
+    },
+    {
+      "step": 53,
+      "command": "e",
+      "score": 29
+    },
+    {
+      "step": 55,
+      "command": "take coal",
+      "score": 39
+    },
+    {
+      "step": 58,
+      "command": "e",
+      "score": 40
+    },
+    {
+      "step": 62,
+      "command": "pull lever",
+      "score": 70
+    },
+    {
+      "step": 70,
+      "command": "w",
+      "score": 71
+    },
+    {
+      "step": 73,
+      "command": "out",
+      "score": 72
+    },
+    {
+      "step": 74,
+      "command": "nw",
+      "score": 73
+    },
+    {
+      "step": 75,
+      "command": "sw",
+      "score": 74
+    },
+    {
+      "step": 79,
+      "command": "w",
+      "score": 75
+    },
+    {
+      "step": 81,
+      "command": "nw",
+      "score": 76
+    },
+    {
+      "step": 83,
+      "command": "n",
+      "score": 77
+    },
+    {
+      "step": 85,
+      "command": "ne",
+      "score": 78
+    },
+    {
+      "step": 87,
+      "command": "e",
+      "score": 79
+    },
+    {
+      "step": 92,
+      "command": "out",
+      "score": 80
+    },
+    {
+      "step": 93,
+      "command": "w",
+      "score": 81
+    },
+    {
+      "step": 94,
+      "command": "w",
+      "score": 82
+    },
+    {
+      "step": 96,
+      "command": "s",
+      "score": 83
+    },
+    {
+      "step": 98,
+      "command": "sw",
+      "score": 84
+    },
+    {
+      "step": 99,
+      "command": "sw",
+      "score": 85
+    },
+    {
+      "step": 105,
+      "command": "out",
+      "score": 86
+    },
+    {
+      "step": 106,
+      "command": "sw",
+      "score": 87
+    },
+    {
+      "step": 107,
+      "command": "n",
+      "score": 88
+    },
+    {
+      "step": 108,
+      "command": "w",
+      "score": 89
+    },
+    {
+      "step": 121,
+      "command": "put moss in nest",
+      "score": 99
+    },
+    {
+      "step": 135,
+      "command": "turn wheel",
+      "score": 129
+    },
+    {
+      "step": 143,
+      "command": "push button",
+      "score": 169
+    },
+    {
+      "step": 181,
+      "command": "kill eranti",
+      "score": 189
+    },
+    {
+      "step": 227,
+      "command": "w",
+      "score": 190
+    },
+    {
+      "step": 229,
+      "command": "take gold coin",
+      "score": 200
+    },
+    {
+      "step": 257,
+      "command": "climb tree",
+      "score": 210
+    },
+    {
+      "step": 269,
+      "command": "open net",
+      "score": 230
+    },
+    {
+      "step": 293,
+      "command": "manaz",
+      "score": 260
+    },
+    {
+      "step": 314,
+      "command": "manaz",
+      "score": 300
     }
   ],
   "commands": [

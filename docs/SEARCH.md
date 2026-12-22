@@ -34,6 +34,7 @@ python3 -m zwalker.cli solve games/zcode/pick_up_the_phone_booth_and_dye.z5 -o b
   ZWalker compares full snapshots. The extra states can exhaust the search budget.
 - Use `--win-text REGEX` for a game with an unusual victory message.
   The default search recognizes common victory messages.
+  For `*** The End ***`, the final score report must also show a positive maximum and full points.
 - Use `--max-score N` alone for a score target. Supply both options to require
   the score and the victory message on the same turn.
 
@@ -56,9 +57,53 @@ ZWalker can identify the player by the dictionary word `yourself`.
 The search can continue in the same direction when a corridor repeats a room
 heading. The depth and attempt limits still apply.
 
-The search can miss puzzles with hidden flags, timers or a different player
-object. Use the standard search for a game without a room or a player.
+Before the first command, some stories request a single key. ZWalker tries
+the space bar for each request and includes each key in the saved route.
+The CLI shows a space as `[space]`. The JSON record contains a literal space.
+
+For some Inform releases, ZWalker checks global variables against the
+object tree to identify the active player. The same checks can locate the
+score and turn counter. Some games use the usual score slot for the object count.
+Check the score against the game output before you use a score target.
+
+Use the standard search for a game without a room or a player.
 Only the standard search supports `--exact`.
+
+### Track hidden changes
+
+Add `--track-progress` to the novelty or fast strategy. Use the option when
+the player can make progress without a change to the room or inventory.
+
+```bash
+python3 -m zwalker.cli solve games/zcode/booth.z5 --strategy novelty --track-progress
+```
+
+- The search compares input prompts, Inform object properties and selected
+  global variables. The comparison can miss arrays, timers and custom flags.
+- The search tries successive waits. For example, a door can open at a specific time.
+- The search returns to rooms with new tools. A character with an item can
+  supply the item in response to a request.
+- The search retains up to three numbers from clues on each path.
+  A later command can use a number on a dial or keypad.
+
+The extra states can exhaust the attempt limit sooner. For a short game,
+try both modes with the same limit.
+
+### Continue from a partial route
+
+Use `--prefix FILE` with novelty or fast. Supply a text file with one literal
+command per line or a JSON route. A recorded digest and seed must match the
+story and the search seed. The prefix counts toward both search limits.
+The option `--commands` restricts only the actions after the prefix.
+
+```bash
+mkdir -p build
+printf 'push booth\n' > build/first.txt
+python3 -m zwalker.cli solve games/zcode/booth.z5 --strategy novelty --prefix build/first.txt -o build/continued.json
+```
+
+ZWalker repeats the full route from the start. The record gives the
+prefix length and identifies the solver as `search+prefix`.
 
 ### Run the fast search
 
