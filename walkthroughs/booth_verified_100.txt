@@ -1,0 +1,6 @@
+# Pick Up the Phone Booth and Die, release 619, serial 960409.
+# ZWalker found the commands by search. Both ZWalker and dfrotz report a win.
+#% MAX_SCORE: 100
+#% WIN_TEXT: \*{3}\s*You have won\s*\*{3}
+move booth
+take booth

@@ -1,0 +1,46 @@
+# Adapted from IF Archive games/competition2011/zcode/guardian/Guardian Solution v5.txt
+look
+n
+get key
+s
+open door
+examine door
+s
+d
+get crumbs
+u
+n
+n
+n
+e
+e
+n
+n
+n
+n
+e
+n
+n
+n
+n
+n
+n
+look stone
+s
+s
+s
+s
+s
+s
+w
+s
+s
+s
+s
+w
+w
+s
+s
+s
+d
+drop stone

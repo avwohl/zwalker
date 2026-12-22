@@ -1,0 +1,30 @@
+{
+  "game": "games/zcode/booth.z5",
+  "story_sha256": "e571f398af533fb176522be30314c4d8b3daabdc11b92f0115f09142114b8ee5",
+  "walkthrough": "walkthroughs/booth_verified_100.txt",
+  "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "100",
+    "WIN_TEXT": "\\*{3}\\s*You have won\\s*\\*{3}"
+  },
+  "literal": false,
+  "rng_seed": 1,
+  "score": 100,
+  "max_score": 100,
+  "won": true,
+  "died": false,
+  "win_text_seen": true,
+  "turns": 3,
+  "num_commands": 2,
+  "score_timeline": [
+    {
+      "step": 0,
+      "command": "move booth",
+      "score": 100
+    }
+  ],
+  "commands": [
+    "move booth",
+    "take booth"
+  ]
+}

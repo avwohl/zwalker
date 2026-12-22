@@ -1,0 +1,3 @@
+# Short route from the interpreter test.
+take all
+out

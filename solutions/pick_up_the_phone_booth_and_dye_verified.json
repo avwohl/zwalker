@@ -1,0 +1,32 @@
+{
+  "game": "games/zcode/pick_up_the_phone_booth_and_dye.z5",
+  "story_sha256": "575a88c26d9536660094213481ef990bab12023462e25ecfc17f127a397456c7",
+  "walkthrough": "walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt",
+  "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "20",
+    "WIN_TEXT": "\\*{3}\\s*You have won\\s*\\*{3}"
+  },
+  "literal": false,
+  "rng_seed": 1,
+  "score": 20,
+  "max_score": 20,
+  "won": true,
+  "died": false,
+  "win_text_seen": true,
+  "turns": 4,
+  "num_commands": 4,
+  "score_timeline": [
+    {
+      "step": 3,
+      "command": "take booth",
+      "score": 20
+    }
+  ],
+  "commands": [
+    "take bucket",
+    "put dye on booth",
+    "drop bucket",
+    "take booth"
+  ]
+}

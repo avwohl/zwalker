@@ -1,0 +1,1003 @@
+{
+  "9Dancers": {
+    "guide": "games/zcode/9Dancers.zip!info/walkthru.txt",
+    "sha256": "fff369e2f8416d359f7d2a784e686eaad93385dbca486e6c0dae577e6908e930"
+  },
+  "Puppet": {
+    "guide": "games/zcode/Puppet.zip!Info/walkthru.rec",
+    "sha256": "271db5ea33e1799469851de05a8e5cdfe2e304bbcdc2f87b1d4180d63ee2c218"
+  },
+  "a-beginning": {
+    "commands": [
+      "east",
+      "take thing",
+      "eat thing",
+      "pray"
+    ],
+    "sha256": "74058955b24526f43f37b6bac1bcf99d415d189e04a74c33598ff790bb86525e"
+  },
+  "a-fable": {
+    "commands": [
+      "north",
+      "east",
+      "east",
+      "north",
+      "west",
+      "out"
+    ],
+    "sha256": "02f85d823b9ed1feccdbf130db85340cc79800c72b87ee7e17ea4241f3241d75"
+  },
+  "a-night-at-the-xyzzyies": {
+    "commands": [
+      "west",
+      "north",
+      "east",
+      "open dumpster",
+      "take trophies"
+    ],
+    "sha256": "9436ec0847a0e8144de333e6ac8290cbaf06d8a4529f1c34ff8afec55f53cda6"
+  },
+  "a-perfect-day-for-candiru": {
+    "commands": [
+      "give coin to green",
+      "throw island at pate",
+      "attack green with compass",
+      "draw",
+      "put coffee in pate"
+    ],
+    "sha256": "c460435259fd50d405642cf9019e076913f89e0808da9e1aa7b57f7b0f34554b"
+  },
+  "a-spys-heist": {
+    "commands": [
+      "enter wardrobe",
+      "hop",
+      "south",
+      "south",
+      "hop"
+    ],
+    "sha256": "9a9ea26434350f5b1f12209fedb13dbe73389e8fcbb0fff1e9b66def6bd771cd"
+  },
+  "a-stroll-on-the-roof": {
+    "commands": [
+      "north",
+      "take hatch",
+      "south",
+      "push button",
+      "put hatch in contraption",
+      "take screwdriver",
+      "open computer",
+      "north",
+      "give computer to man"
+    ],
+    "sha256": "ec3b086f50ee3191c0eaaecde47af27b9550f1257c8717dcb0d8040de3f7fafb"
+  },
+  "adventureland-r1-961111": {
+    "core": "adventureland",
+    "sha256": "ca19b493a8190382a95b15c7645480ef467207ecaa0b446525f0328b89996777"
+  },
+  "allroads-r1-010908": {
+    "core": "allroads",
+    "sha256": "f40fefd5103103461a6b45919ad1ecaf44b79db8cf0506256c26cf9747e81e2e"
+  },
+  "amfv-r77-850814": {
+    "core": "amfv",
+    "sha256": "81515840d2a3099f70fb78403dcba997f6d2d04e08cbe600be7e8603ff90582d"
+  },
+  "anachron": {
+    "format": "plain",
+    "guide": "games/competition2008/zcode/anachron/solution.txt",
+    "sha256": "467fb7c8879a3728c0ecec52b3c100eee2e332b8e70a05a92b81d5c1ad126971",
+    "stop": 115
+  },
+  "assignment": {
+    "commands": [
+      "put envelope on desk",
+      "close envelope",
+      "mail envelope"
+    ],
+    "sha256": "f88891e843ba3b6ddb95f76943517f785bc117ac1e27669de151cd918e6d4318"
+  },
+  "back-to-wakeup": {
+    "format": "plain",
+    "guide": "games/zcode/back2wakeup.zip!Walkthrough.txt",
+    "sha256": "e57b9083a8871657fd304845ca26ecb54d95dd2ebcdcf3b49eecae53407eb277",
+    "stop": 4
+  },
+  "balances-r4-960508": {
+    "core": "balances",
+    "sha256": "ca4c2f0e24ca4ddae652febcae0c506834e1ceed67417d269f49a870a9010907"
+  },
+  "ballyhoo-r99-861014": {
+    "core": "ballyhoo",
+    "sha256": "2b917e0dd93bf4cd52b4eb074074ad7422d3f130d5db7c6d26bacca03a554633"
+  },
+  "barton": {
+    "commands": [
+      "south",
+      "ne",
+      "push three",
+      "take shatner",
+      "ne",
+      "push two"
+    ],
+    "sha256": "327c42dc25dcfcd09cb4ca421b61520d6f27513c27e089fc50b893047fe0804b"
+  },
+  "basket-of-destiny": {
+    "commands": [
+      "west",
+      "jinx",
+      "give invitation to nelson",
+      "east"
+    ],
+    "sha256": "96ecd9f0faafbb0afed7589c9c31e0f35423965c9eec7ca34638f47edd349bc1"
+  },
+  "battle-of-the-planets": {
+    "commands": [
+      "north",
+      "milk yak",
+      "north",
+      "put curd in machine"
+    ],
+    "sha256": "423da29d99e9d19c641a6cae564222544626ebc4014482b25da5e6b8a0c17292"
+  },
+  "behold": {
+    "commands": [
+      "north",
+      "take fruitbasket",
+      "south",
+      "west",
+      "north",
+      "put fruitbasket on machine",
+      "push machine",
+      "push machine",
+      "push machine",
+      "push machine",
+      "push machine",
+      "push machine"
+    ],
+    "sha256": "54797ef3ace2603391ffd3cc6f0f173d9ec12efd9ce5c3fd85f3d06553776aff"
+  },
+  "bellclap": {
+    "format": "plain",
+    "guide": "games/competition2004/zcode/bellclap/Walkthrough.txt",
+    "sha256": "ab4d74254be655dc09f8af6d0ba6372365a4e2cfe220df2f28a853b5703eb86c",
+    "skip": 1,
+    "stop": 53,
+    "target": "You have saved him, sir"
+  },
+  "bible-retold": {
+    "format": "transcript",
+    "guide": "games/competition2006/zcode/bibleretold/baf_walkthrough.txt",
+    "sha256": "a29265ab82f31a0b5efadb790dbfeaa60af254195e949e5cac1525e1ea08990f",
+    "stop": 146,
+    "target": "You fed the five thousand!"
+  },
+  "bible-retold-r8-102283": {
+    "from_route": "bible-retold",
+    "sha256": "708cb53afb050af1e29a4f6f20c456e48696b9a2c6d6d89b86aab0ae0c1750ce"
+  },
+  "bofh": {
+    "format": "transcript",
+    "guide": "games/competition2002/zcode/bofh/bofhwalk.txt",
+    "sha256": "295702f266dab8ea9413ed66ea516a43f98247d81720772297281144b20b45dd",
+    "stop": 125
+  },
+  "bofh-r8-030202": {
+    "from_route": "bofh",
+    "sha256": "d9abed2d474d115ee177b748a92311611a683e844a53c206a71178eb04d48664"
+  },
+  "burnt-toast": {
+    "commands": [
+      "down",
+      "push toaster"
+    ],
+    "sha256": "739b12c91bc4094db2eda70dbe4af77e4e09c65d4eb9e4a9a560069b471469b4"
+  },
+  "camping": {
+    "sha256": "3dce8da813e598d750bd8bb5906d1763f84b671214c40f68ea545e00638e42e2",
+    "unguided": true,
+    "walkthrough": "camping.txt"
+  },
+  "class-challenge": {
+    "commands": [
+      "west",
+      "south",
+      "take sandwich",
+      "eat sandwich"
+    ],
+    "sha256": "57c4d4dbe30e48be747296f539e69b5af613f334e503c9150a95faaef827ad74"
+  },
+  "coldiron-r4-110909": {
+    "core": "coldiron",
+    "sha256": "2cf1a532aa70da88b29a8b88dd838ce3622e6f1e79c2ecfcd9706323d73ddef8"
+  },
+  "competition2003__slouch__slouch": {
+    "ending": true,
+    "sha256": "30d7561cd7d4200e9349b0d1bf59330940e40a753a4e34b3520e6ad06e14e209",
+    "target": "release-APPENDIX-C-available",
+    "walkthrough": "competition2003__slouch__slouch.txt"
+  },
+  "competition2006__moon-shaped__Moon-Shaped": {
+    "sha256": "ae0d06b32cd4e44d991059d2dce479d35af6502538d364dff53a6d7a63da39cf",
+    "target": "(This is ending 1 of 8)",
+    "walkthrough": "competition2006__moon-shaped__Moon-Shaped.txt"
+  },
+  "competition2010__heated__heated": {
+    "sha256": "5a6fc4592041839e8bee3f1fec2dbd1aa77dafc82f5199eefe4043cbfb425cf4",
+    "target": "You get back what you put in, as mother always said!",
+    "walkthrough": "competition2010__heated__heated.txt"
+  },
+  "computer-lady-r1-190702": {
+    "commands": [
+      "drop apple"
+    ],
+    "sha256": "3c2b6d9cbc835d478504d2ad0720633325b206c2d4b010a7962ad91f6f2ece09"
+  },
+  "computer-lady-r1-190715": {
+    "commands": [
+      "drop apple"
+    ],
+    "sha256": "e6cbb3d99e146720eb30cce449eab00f6716bb97105aa4ce52e481278628a3a5"
+  },
+  "cough-cough": {
+    "commands": [
+      "sw",
+      "take cloak",
+      "north"
+    ],
+    "sha256": "1a5f6f1f816ac33fa513d889f3be6fa2a698091a907d01120689b77e14e7f743"
+  },
+  "cutthroats-r25-840917": {
+    "core": "cutthroats",
+    "sha256": "076689b963181f8e017f4fae164be97adece242940bb29963d7d4049780f6510"
+  },
+  "death-off-the-cuff": {
+    "format": "plain",
+    "guide": "games/competition2010/zcode/death/Walkthru.txt",
+    "sha256": "af99251825013691e2beedb26fea7a1dd0f6a353bf69b6e238d7dcc582e7cdde",
+    "stop": 34,
+    "target": "You have solved the case"
+  },
+  "december-31-2002": {
+    "commands": [
+      "north",
+      "read note",
+      "put timer on desk",
+      "push timer"
+    ],
+    "sha256": "87afabe8ab29c8e3b817d0df60642ca45aad6e4d461b85f354f679ed70e749d3"
+  },
+  "destiny-of-the-chihuahua": {
+    "commands": [
+      "north",
+      "north",
+      "open brutus",
+      "down",
+      "east",
+      "open panel",
+      "west",
+      "north",
+      "south",
+      "east"
+    ],
+    "sha256": "f6f74cce63ccc4ccd0cf64fd9300957a2102230c8bf43492714caba3d8387c15"
+  },
+  "digging-for-onions": {
+    "commands": [
+      "west",
+      "down",
+      "north",
+      "south",
+      "up",
+      "eat onion",
+      "down",
+      "north",
+      "take dustcloth"
+    ],
+    "sha256": "08a4b03b2e6b176a5636a4657209f42a5ace1f22ff227f039af67ce763826107"
+  },
+  "dreary": {
+    "format": "plain",
+    "guide": "games/competition2005/zcode/dreary/DrearWalk.txt",
+    "sha256": "cc35b2ab0a4727c1d13442adfbed6ecdbc9c330b8a4ad0a6dd1bf7a347c83779",
+    "skip": 1,
+    "stop": 87
+  },
+  "edifice-r1-970930": {
+    "core": "edifice",
+    "sha256": "64fb943a82f7541998a10d5b5643babbd778724e1896aca817eeaf104b1d0c26"
+  },
+  "expedition": {
+    "commands": [
+      "in",
+      "up",
+      "open cage",
+      "down",
+      "out"
+    ],
+    "sha256": "0deb9b44259617acd7880297cff06adadc61370ff58f747cd01c211919b06f0c"
+  },
+  "find-the-bed": {
+    "commands": [
+      "west",
+      "west",
+      "south",
+      "south",
+      "cross"
+    ],
+    "sha256": "f00b56ab0d120d95fcca01bdeae32574556923f7aa23af2516a262c6706d3eac"
+  },
+  "flatfeet": {
+    "format": "plain",
+    "guide": "games/springthing/2005/flatfeet.zip!walkcmds.txt",
+    "sha256": "a317b0163a73f7e399dbf7a686bcdaa9deef60c2eeeb808020fbcd6e802bcebc",
+    "stop": 197
+  },
+  "frankie": {
+    "guide": "games/zcode/frankie.zip!Walkthru.txt",
+    "sha256": "394c8143c23cef76c2f869fae40a2e27735d0e936d1c1e1e3417f3efcd83bb98"
+  },
+  "further": {
+    "format": "plain",
+    "guide": "games/competition2013/zcode/further/solution.txt",
+    "sha256": "18a97359d0fce1b21bf77ac802afe3bb05536fec2d3c43ddf85f3b227d35862a",
+    "skip": 1,
+    "stop": 50
+  },
+  "glossary": {
+    "commands": [
+      "out",
+      "south",
+      "south",
+      "pull cord"
+    ],
+    "sha256": "37b99435da5dd15aaa195e7801643885bceaf14a4e08afd16b97f93313df3110"
+  },
+  "gourmet-gaffe-r1-120425": {
+    "commands": [
+      "move dungeon",
+      "west"
+    ],
+    "sha256": "1d5b1fbcf09c8808d9375e25de48f31bcf45b6312e8bacfea4a947384ded3a85"
+  },
+  "gourmet-gaffe-r1-120624": {
+    "commands": [
+      "move dungeon",
+      "west"
+    ],
+    "sha256": "d74a99a1edee669cfb5ca61a0f35ab00251a96a6e8496e0d1db5e7d8c09b7c59"
+  },
+  "grade-3-parallax": {
+    "commands": [
+      "fraunhofe"
+    ],
+    "sha256": "d695818dbec83c8bf9b4044d7d2c533f1c0215de5fd3b0cd1af4803bb55f9828"
+  },
+  "grand-tour": {
+    "commands": [
+      "cross"
+    ],
+    "sha256": "c62c88f5f36dbfa56fadd61937e45efaf5dac573ecece17e288aceeb13778b69"
+  },
+  "guardian": {
+    "sha256": "62170636e9cea762128fb17d162807b67337ad492f8c81992052e8bb9afd0eab",
+    "target": "The tomb was successfully guarded",
+    "walkthrough": "guardian.txt"
+  },
+  "guardian-r1-110929": {
+    "from_route": "guardian",
+    "sha256": "65348d5ad35baef633b2a6746b65709b137d8a41e7d15a8d1e2c602f2aa474a7"
+  },
+  "here-be-dragons": {
+    "commands": [
+      "east",
+      "south",
+      "up",
+      "north",
+      "up",
+      "north",
+      "north",
+      "take dragon"
+    ],
+    "sha256": "110febff52bbba4bfd01d018f7926fb95510563b5f10a9bebc6a890785c7bbf6"
+  },
+  "hey-im-supposed-to-be-free-range": {
+    "commands": [
+      "north",
+      "up",
+      "north"
+    ],
+    "sha256": "f898a2f3fe13d39c69dd76352976c8eb31f25e4f92ade26531616cfc956abddf"
+  },
+  "hhgg-r59-851108": {
+    "core": "hhgg",
+    "max_score": 400,
+    "sha256": "88b968cb0ab1f564fa40183e4e5fe93c41157fe7883a802ca31ae3095769acf6",
+    "stop": 465
+  },
+  "internal": {
+    "sha256": "cdfb8151dae0061365a4366a42e62e01b8379a2339b760242557082cd078a98c",
+    "unguided": true,
+    "walkthrough": "internal.txt"
+  },
+  "kids-shouldnt-have-to-save-the-world": {
+    "commands": [
+      "north",
+      "out",
+      "put slinky in hat",
+      "open nose",
+      "take slinky"
+    ],
+    "sha256": "bca5f3def6888881d460439fca394392e9d8d63be0ced51dfec2af4d4553bc3a"
+  },
+  "lgop-r4-880405": {
+    "core": "lgop",
+    "sha256": "033b447b5e2d5c36aa0cb2e2f7a4e4c79dc4d939021f89cfe4329d122895e8c3"
+  },
+  "library-r1-950829": {
+    "core": "library",
+    "sha256": "f0da8836fdc8506371f5d0d43b4c23a731c1100bcab0580fda883b8c6ddd76fa"
+  },
+  "lighthouse": {
+    "format": "transcript",
+    "guide": "games/competition2008/zcode/lighthouse/Walkthrough.txt",
+    "sha256": "7b119fc03de86c44fb710d33bd9c4a25aa76927cf37e282f4f486e74df63e827",
+    "stop": 13,
+    "target": "You Win!"
+  },
+  "lostpig-comp": {
+    "format": "plain",
+    "guide": "games/competition2007/zcode/lostpig/walkthru.txt",
+    "sha256": "a5fe23468c670d15f536aac9bfa931c37f88329feebd5282c847d1e7c1c80648",
+    "stop": 136,
+    "target": "Grunk bring pig back to farm"
+  },
+  "ludite": {
+    "commands": [
+      "wake",
+      "pray"
+    ],
+    "sha256": "ad5780e4b3d19fa3321c25ada9f1e80d4b5922a722919376a0a49853041174f2"
+  },
+  "lurking-r203-870506": {
+    "core": "lurking",
+    "sha256": "91b04fe00b61e33ae0d8b31b9a85e1a3a86f098d50fcf7a2d240af670c472c53"
+  },
+  "moonmist-r13-880501": {
+    "core": "moonmist",
+    "sha256": "29267e084d7f228e4f02eb8ad03d7f9db2f7c5e3716cf0b0abba889e9a1fca61"
+  },
+  "no-room": {
+    "commands": [
+      "open bag",
+      "lose"
+    ],
+    "sha256": "814fdffac2e83bc8a3b23a52c7f89b7d21bf7709eecbfffb6cb27c94a6fa1001"
+  },
+  "onnoef": {
+    "commands": [
+      "down",
+      "west",
+      "attack nostradamus",
+      "east",
+      "up",
+      "north"
+    ],
+    "sha256": "0f45b3ba6c86319e9fd972dbcb20ce4fbc2dd4a012332f6d7a8da4ddd8cfde00"
+  },
+  "packrat": {
+    "format": "plain",
+    "guide": "games/competition2007/zcode/packrat/walkthru.rec",
+    "sha256": "28c32805db533c00776b64a7ba0b033d35af4c1a530bcfeca1eef65dd5a96dca",
+    "stop": 196
+  },
+  "pantsless-in-seattle": {
+    "commands": [
+      "south",
+      "east",
+      "open pocket",
+      "take baggie",
+      "west",
+      "north",
+      "give baggie to ohms"
+    ],
+    "sha256": "cb324eb26c9e931138e2477274feb63acbdb6fdf258f2084fc5fe808debcb5cb"
+  },
+  "papermoon": {
+    "format": "transcript",
+    "guide": "games/competition2003/zcode/papermoon/walkthru_std.txt",
+    "sha256": "d3894aac57af6becdc2e0518b03511d807b2ddf0cf434e680a4d74f03bbe1349",
+    "stop": 116
+  },
+  "paranoia": {
+    "sha256": "2399e3da3fae36526a5d773e78a0349b5054693f5f489e22d9da7d5c122c5e17",
+    "unguided": true,
+    "walkthrough": "paranoia.txt"
+  },
+  "pas-de-deux": {
+    "format": "plain",
+    "guide": "games/zcode/pas-de-deux.zip!pas-de-deux-rel1/walkthrough.txt",
+    "sha256": "6e3bba8cb4e529cb87606ee03fcd1c890132cebc1e102347b443beece506c2ba",
+    "stop": 83,
+    "target": "Five batons out of five"
+  },
+  "pathway": {
+    "guide": "games/zcode/pathway.zip!walkthru.txt",
+    "prefix": [
+      "female"
+    ],
+    "sha256": "f4474e6cc601f5241b0a290db0ee2470e54a7488f43004717b7332d4b9841af3",
+    "skip": 3
+  },
+  "peacock": {
+    "commands": [
+      "enter panel"
+    ],
+    "sha256": "9bc33a2a02e83ecd136ea4c6679f8423a8d90f531320d4d4583bb88913b74350"
+  },
+  "pryde-and-the-pink-flamingo": {
+    "commands": [
+      "north",
+      "drop flamingo",
+      "north",
+      "south",
+      "read flamingo",
+      "north",
+      "take card",
+      "east",
+      "take telephone",
+      "drop card",
+      "west",
+      "south",
+      "take lawn",
+      "north",
+      "put flamingo in hedge"
+    ],
+    "sha256": "42bebd29995bcdc9417f2dd24bf6a8bc2ef1030dd4bca47486d801eb6b2c105b"
+  },
+  "putpbat": {
+    "commands": [
+      "push phone"
+    ],
+    "sha256": "e97dbaa845af47951e558c769aa0c42d5a52669b9a2f96b439f9fb33b22972db"
+  },
+  "ramon": {
+    "format": "plain",
+    "guide": "games/competition2002/zcode/ramon/ramonwalk.txt",
+    "sha256": "8acf5c69b78fd50bba2c537a0cb0409c1ffca36867fdfe289429fe70d5ae5576",
+    "stop": 20
+  },
+  "relief": {
+    "format": "plain",
+    "guide": "solutions/Relief.walkthrough.txt",
+    "sha256": "ff1d23813caf58ee0876638225a2ef47108191c5d70ea7f1b0c1c0bb5a554e7b",
+    "skip": 2,
+    "stop": 62
+  },
+  "reverb-r1-961015": {
+    "core": "reverb",
+    "sha256": "7a70e0800dcd6e5ce13978723eb5112e67b9f7bfe99fe118e74991ff6216d00c"
+  },
+  "sarvegne": {
+    "format": "plain",
+    "guide": "solutions/french/sarvegne-solution.rec",
+    "sha256": "b45297cfd04fc8f801b2ee4c3d4fd6d1a9a17beb6e17cc2da6d919b63804a499",
+    "stop": 101,
+    "target": "Vous avez gagné"
+  },
+  "sarvegne-r4-081227": {
+    "from_route": "sarvegne",
+    "sha256": "3c021b55aa61a5a84f6078d9f21188c14b6c11a7c583e7d3dd29bf94838a989c"
+  },
+  "service": {
+    "sha256": "9238bc520f03fa6f2766a69ffe60e46f165d94f34e917641e72b7ed6ec3fbb8e",
+    "unguided": true,
+    "walkthrough": "service.txt"
+  },
+  "shrink": {
+    "commands": [
+      "push toaster",
+      "push lever"
+    ],
+    "sha256": "5fc7d6cfd621dab8e366bc4325e4b9163e33b393f8d121d1ae7e2daf360b3442"
+  },
+  "sorcerer-r15-851108": {
+    "core": "sorcerer",
+    "sha256": "8f8522b06a97414d9f682a6c531cdf868b53518693429310a4089446b6012654",
+    "target": "Here ends the second chapter of the Enchanter saga"
+  },
+  "spelunkers-quest": {
+    "format": "plain",
+    "guide": "games/competition2009/zcode/spelunkers/SQ walkthrough.txt",
+    "sha256": "21c653345168656a2e1c5ba6b147b1ebd7597270d2bbf110cbf84fcb8b7bb002",
+    "stop": 60
+  },
+  "splashdown": {
+    "format": "transcript",
+    "guide": "games/competition2004/zcode/splashdown/Walkthrough.txt",
+    "sha256": "7853d735bae077f7be7c102d143042994b72301766b9d86fea31cc70108f056c",
+    "stop": 129
+  },
+  "spotlite": {
+    "format": "plain",
+    "guide": "games/competition98/inform/spotlite/walkthru.txt",
+    "sha256": "b2a3e073124d9ea44aab32b86963763f904bbf89478ad1e2e9ca9ab7c741c419",
+    "skip": 7,
+    "stop": 18
+  },
+  "squeaky-on-the-moon-r26-010721": {
+    "commands": [
+      "west",
+      "down",
+      "east",
+      "in"
+    ],
+    "sha256": "c90aaf068c9138667c2d53f9b602ca4e830b71790ea0dc85042dbeb5f271ac60"
+  },
+  "squeaky-on-the-moon-r30-010722": {
+    "commands": [
+      "west",
+      "down",
+      "east",
+      "in"
+    ],
+    "sha256": "b09f587d0009a15d5c6c47e05c567c693f391c5ae7ed3a1a94f6e645176cc7c1"
+  },
+  "starcross-r17-821021": {
+    "core": "starcross",
+    "sha256": "50e595b07f563318a312b5dd05e7491e4d8bb5fe77786d0f09e909b7eaf846c3",
+    "target": "Galactic Overlord"
+  },
+  "suspended-r7-830419": {
+    "core": "suspended",
+    "sha256": "fa4a9ee91a9b2e5410552c926bed258906f67b7d6817f318a4d0ee0287cf6023"
+  },
+  "suspended-r8-840521": {
+    "core": "suspended",
+    "sha256": "7deefcd1e4f335dfd7b446f0d6a1dd7e8cd40d71f135fe7c5b788ecbd4749b19"
+  },
+  "suveh_nux-r1-071114": {
+    "core": "suveh_nux",
+    "sha256": "fb544388567d96e5d46eece71f8ea18a38a299caeb3d2a6856ca6adc47a766d1"
+  },
+  "suveh_nux-r1-071226": {
+    "core": "suveh_nux",
+    "sha256": "4a4e4745172ac9670cb7062126d2b4bb623d6bf61c3fc8193fb9d69cc92ff862"
+  },
+  "swanglass": {
+    "commands": [
+      "attack swanglass",
+      "break swanglass"
+    ],
+    "sha256": "2ca302f284dda79589f1134e3a39f77b3db0a072a01ee37ba77353aa169dbd43"
+  },
+  "tanker-and-webb": {
+    "commands": [
+      "south",
+      "up",
+      "east",
+      "take food",
+      "nw",
+      "give food to monster",
+      "north"
+    ],
+    "sha256": "291580d9140464e6bcc05d971e01da7f534cc6af810c6f610f4cb78a3d41dd86"
+  },
+  "taxes": {
+    "commands": [
+      "attack taxman"
+    ],
+    "sha256": "bd61c3fc0a5893f5691cd4906861fef8227712bad78edea1c888b2eaa9068190"
+  },
+  "temple": {
+    "format": "plain",
+    "guide": "games/competition2002/zcode/temple/temple.rec",
+    "sha256": "630fe7051fd07e70e45769a58bc3a747299115f282ab9abdeb306cac309a5de2",
+    "stop": 54
+  },
+  "temple-r2-021118": {
+    "from_route": "temple",
+    "sha256": "7378f6ce08153beb2f75b05054b70c4c4589a34c4f6f6295349115359dfb326f"
+  },
+  "the-absolute-worst-if-game-in-history": {
+    "commands": [
+      "east",
+      "south",
+      "east",
+      "up",
+      "sw",
+      "east",
+      "south",
+      "ne",
+      "take all"
+    ],
+    "sha256": "3c21b57a333d2765780062e835f5fe213c0221984e1bad942a805f948bc6935b"
+  },
+  "the-amazing-maze": {
+    "commands": [
+      "south",
+      "west",
+      "west",
+      "north",
+      "ne",
+      "west",
+      "eat chocolate"
+    ],
+    "sha256": "f324ebe68e3aa0be611d569f9f85f1430c73c97af9985457f3bb93e52835d9cb"
+  },
+  "the-house": {
+    "commands": [
+      "open front",
+      "enter front"
+    ],
+    "sha256": "f8503f686d9c5fe2490ded4645e0cedfd5ad9f2366efc7ef182c3074e89834a7"
+  },
+  "the-minimalist-game": {
+    "commands": [
+      "yes"
+    ],
+    "sha256": "7bc1bcaa8a66175170abf401bdc538f0281e96cdfd3e0c0990fbce06892afefa"
+  },
+  "the-oily-deeps": {
+    "commands": [
+      "south",
+      "south",
+      "east",
+      "east",
+      "north",
+      "up",
+      "up",
+      "west",
+      "take picture",
+      "turn wheel"
+    ],
+    "sha256": "4a7a16298e7f245f15e3168bcd62d15d3722c1dc9e2e3fdda7a328f82de019d8"
+  },
+  "the-parallax-moon-bar-conspiracy": {
+    "commands": [
+      "take tea",
+      "unlock door with key",
+      "open door",
+      "east",
+      "south",
+      "switch on machine",
+      "put tea in machine",
+      "switch on machine"
+    ],
+    "sha256": "548511603614ee3a90f91c3a933cae8fbee8e46bc3f09db006945079350fa785"
+  },
+  "the-price-of-freedom": {
+    "commands": [
+      "take shiny",
+      "unlock rusty with shiny",
+      "north",
+      "east",
+      "east",
+      "south",
+      "east",
+      "north",
+      "up",
+      "up",
+      "east",
+      "down"
+    ],
+    "sha256": "68ea9724b93cebff8e4d0a617a549196f88b94aa3bd8b77b0225c24c357e2638"
+  },
+  "the-unfortunate-training-of-frank-lee-monkey-butler-to-be": {
+    "commands": [
+      "west",
+      "fling mudpie"
+    ],
+    "sha256": "faf1da31ef841974e18ac77568d58e5d502aa1897655c6d7a71c66f603e4caa4"
+  },
+  "this-is-the-game-that-i-wrote": {
+    "commands": [
+      "open door",
+      "search matt",
+      "unlock door with key",
+      "open door",
+      "east",
+      "push belle",
+      "take ring",
+      "ring belle"
+    ],
+    "sha256": "274a83a7d54a5662ef262a21dc19e1d55591e7a97252ffc860c4b4c610731430"
+  },
+  "three-steps-to-the-left": {
+    "commands": [
+      "east",
+      "read sign",
+      "east"
+    ],
+    "sha256": "5f49d965aebfbef75c8116bd59d2aab7e26652c57b8110f0d74b6f21847468bc"
+  },
+  "tok": {
+    "commands": [
+      "north",
+      "drink milkshake"
+    ],
+    "sha256": "52c1651ad8fa97ab93ecd76bf7c089b7e8d2a9d7d689455e795731cbc67d4241"
+  },
+  "tower-of-the-elephant": {
+    "format": "plain",
+    "guide": "games/competition2006/zcode/tower/solution.txt",
+    "sha256": "97716faa899f9db32eb7edc2773b85ead146c62ab5ac9a0ff116730023993165",
+    "skip": 1,
+    "stop": 133
+  },
+  "trinity-r12-860926": {
+    "core": "trinity",
+    "sha256": "cb3e868ac0d06e41ccd2522ba8e49842134146d822dec23b47dedd39070588d6"
+  },
+  "tripbeer": {
+    "commands": [
+      "jump",
+      "sing",
+      "eek",
+      "ook",
+      "snap"
+    ],
+    "sha256": "2ab70ecc4df0b31d49bcd3ff4cc3b840107116961c68704adbaddc2be63ec2b9"
+  },
+  "vacationing-in-scotland": {
+    "commands": [
+      "in",
+      "north",
+      "north",
+      "north",
+      "west",
+      "north",
+      "west"
+    ],
+    "sha256": "6b7f3454b0945fd9da68703a28cda58c3492e873140fdb60eed6aea44042a022"
+  },
+  "walk-in-the-park": {
+    "sha256": "665bb221bb406127d00f6928b979ba01f94db1062658611303ea8d82271ce0e1",
+    "unguided": true,
+    "walkthrough": "walk-in-the-park.txt"
+  },
+  "wallpaper": {
+    "format": "transcript",
+    "guide": "games/competition2006/zcode/wallpaper/walkthrough.txt",
+    "sha256": "efb6bb02888a8c2a0d1cd33079bde3fb63fbc7489a44fb0ec58504e65467ddf2",
+    "stop": 133
+  },
+  "wallpaper-r5-061117": {
+    "from_route": "wallpaper",
+    "sha256": "04ac66f0e211265a349291c4e3594f134966b8fd3873204750d647dcd58cb22a"
+  },
+  "wearing_the_claw-r2-961003": {
+    "core": "wearing_the_claw",
+    "sha256": "bea19e08d6d04ae85ad9af680dcbb7919983598f575344fd547f98a60933d3ea"
+  },
+  "wishbringer-r69-850920": {
+    "core": "wishbringer",
+    "sha256": "aced63a8dcaddc64119ce871ba0170fcdbfb07bf0fdb0eeec2b770f0b279fba1",
+    "target": "You've finished the story of Wishbringer!"
+  },
+  "wisp": {
+    "commands": [
+      "sleep",
+      "wake"
+    ],
+    "sha256": "b9dd41712b2eb96a7d28b14f06a550521b0d2a4d9f8d368c17db358ffa50ddab"
+  },
+  "witness-r20-831119": {
+    "core": "witness",
+    "sha256": "74af6f2d4c9c2e24bf85e961d0e5c4c69bab9e06f48f86146795d2df00cf7a27"
+  },
+  "witness-r21-831208": {
+    "core": "witness",
+    "sha256": "aefb9d21343f992c6a25348127bf206981e343df3b9dbaa9ac537f262cf6d3eb"
+  },
+  "witness-r23-840925": {
+    "core": "witness",
+    "sha256": "7863e642157f95fd1ca0495724571285ffa43590a3cabfa96c43d263f17f665e"
+  },
+  "yaygames": {
+    "commands": [
+      "applaud",
+      "bravo",
+      "cheer",
+      "clap",
+      "huzzah",
+      "whistle",
+      "woo"
+    ],
+    "sha256": "01d3ff133150e8a97987cd8cfa4630cf8316a5385ce1faac7f9de1a2c89b3b92"
+  },
+  "zcode__AtWork": {
+    "sha256": "5374d3834fc2bf4bb63953d9fc823b3596c35df6be7728ffa7bb273e7e8139c3",
+    "target": "You have scored 100%",
+    "walkthrough": "zcode__AtWork.txt"
+  },
+  "zcode__CriticalBreach": {
+    "ending": true,
+    "sha256": "e436e56658f4542ea93e120e9249fbe0c237ab66a0a2a5d0aa53b0b1e8c8b760",
+    "target": "*** There is no escape ***",
+    "walkthrough": "zcode__CriticalBreach.txt"
+  },
+  "zcode__GerbilRiot": {
+    "sha256": "b285c5c896400784cfe1b50fa8715c9e2262a51fa1d0dc9b05afdefd839cfc2f",
+    "target": "You've managed to escape",
+    "walkthrough": "zcode__GerbilRiot.txt"
+  },
+  "zcode__Gumshoe": {
+    "sha256": "3fbd9f00d865302050cca79db955ee34ba2d51f98fcbb650048fa5447dc8f27f",
+    "walkthrough": "zcode__Gumshoe.txt"
+  },
+  "zcode__Jigsaw": {
+    "sha256": "1776c051db9cc3ceccd876e0cc8808188494db06957c231a9f27bc61e3f16fcf",
+    "walkthrough": "zcode__Jigsaw.txt"
+  },
+  "zcode__OneGirl": {
+    "sha256": "def04b20f4ce8b9fd7cf063b2fb1ff2c96b33a958b57c77ad102d87e890075bf",
+    "walkthrough": "zcode__OneGirl.txt"
+  },
+  "zcode__PUTPBAA": {
+    "sha256": "c48eb913ab6e7ba0fb06cd738ae646042875eb082b55fbc0a4d2ea11c8dff4a3",
+    "walkthrough": "zcode__PUTPBAA.txt"
+  },
+  "zcode__SoFar": {
+    "sha256": "b94c01b794a728806f78a9ab5a2d2ac0fcbe04632206d501848c18c809feba1c",
+    "walkthrough": "zcode__SoFar.txt"
+  },
+  "zcode__bse": {
+    "sha256": "13d210f12f373c2617353d2caffaec6150975963218af767940c86931322a943",
+    "walkthrough": "zcode__bse.txt"
+  },
+  "zcode__french__dreamlands": {
+    "ending": true,
+    "sha256": "c79e00dcd22d6b54c276a8a923cd52d3ebf007c17ba380c6e18df3a0c1082826",
+    "target": "Vous voilà libéré de votre serment",
+    "walkthrough": "zcode__french__dreamlands.txt"
+  },
+  "zcode__karn": {
+    "seed": 2,
+    "sha256": "99cfd10988a2307c9cfbe17d0ac34f5d430d2086f2666355274e1c39c35dc1d0",
+    "walkthrough": "zcode__karn.txt"
+  },
+  "zcode__magic-toyshop": {
+    "sha256": "7aea509542ba84a805a8c5cb423d3364739f19fa4cf00b1d41d3a058f410a667",
+    "walkthrough": "zcode__magic-toyshop.txt"
+  },
+  "zcode__magic-toyshop-r1-950726": {
+    "from_route": "zcode__magic-toyshop",
+    "sha256": "46174870043336a6ebb7e19555780a483cd95ea21a1ab202e58583a2a27a15bb"
+  },
+  "zcode__njag": {
+    "sha256": "b7def3e44f1899f1829c7662354932a9906558ed8a7cdb621db7101934e315fa",
+    "walkthrough": "zcode__njag.txt"
+  },
+  "zcode__tube": {
+    "sha256": "ede1e3571bc16da5c27ca48f38b95f4afcb2c71da1c6be7d835750f760609c33",
+    "walkthrough": "zcode__tube.txt"
+  },
+  "zcode__tube-r0-950831": {
+    "from_route": "zcode__tube",
+    "sha256": "df7043a22e72d519297a93d50aa83dd736fd075ef267ad34f96ed1659085e524"
+  },
+  "zcode__weather": {
+    "sha256": "9038c8045d4fc53892901315db98ebc2e36df37b5ea468e1723d6cbacec906d2",
+    "target": "You have a good time after all",
+    "walkthrough": "zcode__weather.txt"
+  },
+  "zcode__weather-r4-950819": {
+    "from_route": "zcode__weather",
+    "sha256": "3612afbfdef68e914d46a2c53f76fbe0b133a3e2e48d7dc2c00f54caf6b5221b"
+  },
+  "zcode__wedding": {
+    "sha256": "4a3d0729eae5f0e1d91eca3b96313607b21da1db066021f8bd700deaa971f76f",
+    "walkthrough": "zcode__wedding.txt"
+  },
+  "zcode__wedding-r4-970602": {
+    "from_route": "zcode__wedding",
+    "sha256": "2ab09dc0227163e8cb6916a1a3008dc25ef8698464dd7f3353dcaf1225bb81e5"
+  },
+  "zork3-r17-840727": {
+    "derived_from": "zork3",
+    "seed": 1,
+    "sha256": "62ced461c650265ea55b17e7f0e368724e0b43bf92af6f1a3d566e82c7608be2",
+    "walkthrough": "zork3-r17.txt"
+  }
+}
