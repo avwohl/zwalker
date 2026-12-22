@@ -404,3 +404,11 @@ put emerald in case
 put scarab in case
 put torch in case
 score
+# Follow the secret path into the Stone Barrow.
+take map
+east
+east
+south
+west
+southwest
+west

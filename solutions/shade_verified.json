@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/shade.z5",
+  "story_sha256": "9c4111f13619766b9c928632271ed21edaa7e4f1ddd8fdbd64102841b17ebf05",
   "walkthrough": "walkthroughs/shade_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "\"You win,\" it says\\. \"Okay, my turn again\\.\""
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

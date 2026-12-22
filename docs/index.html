@@ -273,7 +273,7 @@
                     <span class="stat-label">Tests Passing</span>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-number">50</span>
+                    <span class="stat-number">52</span>
                     <span class="stat-label">Verified Complete Solves</span>
                 </div>
                 <div class="stat-card">
@@ -285,6 +285,7 @@
             <h3>Features</h3>
             <ul>
                 <li>Complete Z-machine interpreter (plays versions 1&ndash;5 and 8; CZECH-verified on 3, 4, 5, 8)</li>
+                <li>Offline search from snapshots with <code>zwalker solve</code></li>
                 <li>Deterministic walkthrough replay &amp; verification with RNG seed search (<code>scripts/replay_solve.py</code>)</li>
                 <li>Agentic AI solver: perceive&rarr;act&rarr;verify loop with navigation and backtracking</li>
                 <li>AI-powered game solving with Claude/OpenAI</li>
@@ -296,12 +297,9 @@
 
         <section id="verified">
             <h2>Verified Complete Solves</h2>
-            <p>These games are played start to finish for a perfect score &mdash; or, for
-               unscored story games, to their true ending, asserted by a
-               <code>#% WIN_TEXT:</code> check in the walkthrough header &mdash; and the win
-               is reproduced deterministically by replaying the command list against a
-               fixed RNG seed with <code>scripts/replay_solve.py</code>. The corpus spans
-               Z-machine versions V1, V3, V4, V5 and V8.</p>
+            <p>Each replay checks the target score or victory text for the selected story.
+               Some routes require both. The JSON files include the story digest and the random seed.
+               The published stories cover V1, V3, V4, V5 and V8.</p>
             <table>
                 <tr>
                     <th>Game</th>
@@ -329,7 +327,7 @@
                     <td class="status-pass">Win (unscored)</td>
                     <td class="status-pass">Yes</td>
                     <td>0</td>
-                    <td>623</td>
+                    <td>607</td>
                     <td>1</td>
                     <td><a href="solutions/amfv_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/amfv_verified_win.txt" class="walkthrough-link">Text</a></td>
                 </tr>
@@ -554,6 +552,26 @@
                     <td><a href="solutions/photopia_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/photopia_verified_win.txt" class="walkthrough-link">Text</a></td>
                 </tr>
                 <tr>
+                    <td>Pick Up the Phone Booth and Die</td>
+                    <td>V5</td>
+                    <td class="status-pass">100/100</td>
+                    <td class="status-pass">Yes</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td><a href="solutions/booth_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/booth_verified_100.txt" class="walkthrough-link">Text</a></td>
+                </tr>
+                <tr>
+                    <td>Pick Up the Phone Booth and Dye</td>
+                    <td>V5</td>
+                    <td class="status-pass">20/20</td>
+                    <td class="status-pass">Yes</td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>1</td>
+                    <td><a href="solutions/pick_up_the_phone_booth_and_dye_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt" class="walkthrough-link">Text</a></td>
+                </tr>
+                <tr>
                     <td>Planetfall</td>
                     <td>V3</td>
                     <td class="status-pass">80/80</td>
@@ -719,7 +737,7 @@
                     <td class="status-pass">100/100</td>
                     <td class="status-pass">Yes</td>
                     <td>310</td>
-                    <td>306</td>
+                    <td>302</td>
                     <td>1</td>
                     <td><a href="solutions/lurking_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/lurking_verified_100.txt" class="walkthrough-link">Text</a></td>
                 </tr>
@@ -778,8 +796,8 @@
                     <td>V3</td>
                     <td class="status-pass">350/350</td>
                     <td class="status-pass">Yes</td>
-                    <td>499</td>
-                    <td>431</td>
+                    <td>505</td>
+                    <td>438</td>
                     <td>3</td>
                     <td><a href="solutions/zork1_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork1_verified_350.txt" class="walkthrough-link">Text</a></td>
                 </tr>
@@ -798,7 +816,7 @@
                     <td>V3</td>
                     <td class="status-pass">400/400</td>
                     <td class="status-pass">Yes</td>
-                    <td>416</td>
+                    <td>419</td>
                     <td>386</td>
                     <td>2</td>
                     <td><a href="solutions/zork2_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork2_verified_400.txt" class="walkthrough-link">Text</a></td>
@@ -808,7 +826,7 @@
                     <td>V3</td>
                     <td class="status-pass">7/7</td>
                     <td class="status-pass">Yes</td>
-                    <td>241</td>
+                    <td>242</td>
                     <td>216</td>
                     <td>1</td>
                     <td><a href="solutions/zork3_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork3_verified_7.txt" class="walkthrough-link">Text</a></td>
@@ -856,6 +874,8 @@ python3 scripts/replay_solve.py games/zcode/minizork.z3 walkthroughs/minizork_ve
 python3 scripts/replay_solve.py games/zcode/moonmist.z3 walkthroughs/moonmist_verified_win.txt --seeds 2
 python3 scripts/replay_solve.py games/zcode/pentari.z5 walkthroughs/pentari_verified_70.txt --seeds 4
 python3 scripts/replay_solve.py games/zcode/photopia.z5 walkthroughs/photopia_verified_win.txt --seeds 2
+python3 scripts/replay_solve.py games/zcode/booth.z5 walkthroughs/booth_verified_100.txt --seeds 1
+python3 scripts/replay_solve.py games/zcode/pick_up_the_phone_booth_and_dye.z5 walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt --seeds 1
 python3 scripts/replay_solve.py games/zcode/planetfall.z3 walkthroughs/planetfall_verified_80.txt --seeds 2
 python3 scripts/replay_solve.py games/zcode/plundered.z3 walkthroughs/plundered_verified_25.txt --seeds 2
 python3 scripts/replay_solve.py games/zcode/reverb.z5 walkthroughs/reverb_verified_50.txt --seeds 2
@@ -1041,7 +1061,7 @@ python3 scripts/replay_solve.py games/zcode/zork_iii.z3 walkthroughs/zork3_verif
 
         <section id="walkthroughs">
             <h2>Walkthroughs</h2>
-            <p>ZWalker generates walkthroughs for Interactive Fiction games using AI assistance: 50 verified complete solves and 55 exploration runs, all in JSON format with room tracking and command history.</p>
+            <p>ZWalker has 52 verified complete solves and 55 exploration runs. The JSON files include the commands for each game.</p>
 
             <h3>Highlights</h3>
             <ul>
@@ -1069,6 +1089,8 @@ python3 scripts/replay_solve.py games/zcode/zork_iii.z3 walkthroughs/zork3_verif
                 <li>Moonmist (verified win) - <a href="solutions/moonmist_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/moonmist_verified_win.txt" class="walkthrough-link">Text</a></li>
                 <li>Pentari (verified 70/70) - <a href="solutions/pentari_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/pentari_verified_70.txt" class="walkthrough-link">Text</a></li>
                 <li>Photopia (verified win) - <a href="solutions/photopia_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/photopia_verified_win.txt" class="walkthrough-link">Text</a></li>
+                <li>Pick Up the Phone Booth and Die (verified 100/100) - <a href="solutions/booth_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/booth_verified_100.txt" class="walkthrough-link">Text</a></li>
+                <li>Pick Up the Phone Booth and Dye (verified 20/20) - <a href="solutions/pick_up_the_phone_booth_and_dye_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt" class="walkthrough-link">Text</a></li>
                 <li>Planetfall (verified 80/80) - <a href="solutions/planetfall_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/planetfall_verified_80.txt" class="walkthrough-link">Text</a></li>
                 <li>Plundered Hearts (verified 25/25) - <a href="solutions/plundered_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/plundered_verified_25.txt" class="walkthrough-link">Text</a></li>
                 <li>Reverberations (verified win) - <a href="solutions/reverb_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/reverb_verified_50.txt" class="walkthrough-link">Text</a></li>
@@ -1095,21 +1117,22 @@ python3 scripts/replay_solve.py games/zcode/zork_iii.z3 walkthroughs/zork3_verif
                 <li>Zork I (Release 5) (verified 350/350) - <a href="solutions/zork1-r5_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork1-r5_verified_350.txt" class="walkthrough-link">Text</a></li>
                 <li>Zork II (verified 400/400) - <a href="solutions/zork2_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork2_verified_400.txt" class="walkthrough-link">Text</a></li>
                 <li>Zork III (verified 7/7) - <a href="solutions/zork3_verified.json" class="walkthrough-link">JSON</a> | <a href="walkthroughs/zork3_verified_7.txt" class="walkthrough-link">Text</a></li>
-                <li>All 105 walkthroughs... <a href="WALKTHROUGHS.html" class="walkthrough-link">View the full index</a></li>
+                <li>All 107 walkthroughs... <a href="WALKTHROUGHS.html" class="walkthrough-link">View the full index</a></li>
             </ul>
 
             <h3>Walkthrough Format</h3>
             <p>Verified solves (<code>solutions/*_verified.json</code>):</p>
             <pre><code>{
   "game": "games/zcode/zork1.z3",
+  "story_sha256": "37084966477d...",
   "walkthrough": "walkthroughs/zork1_verified_350.txt",
   "solver": "replay+seed",
   "rng_seed": 3,
   "score": 350,
   "max_score": 350,
   "won": true,
-  "turns": 499,
-  "num_commands": 431,
+  "turns": 505,
+  "num_commands": 438,
   "score_timeline": [
     { "step": 3, "command": "enter window", "score": 10 },
     ...

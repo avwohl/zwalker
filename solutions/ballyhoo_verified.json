@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/ballyhoo.z3",
+  "story_sha256": "05e6558febc163cb6e6ea6fb0d2af3a9238fe8cb1360a9245c3e81ff01da0b44",
   "walkthrough": "walkthroughs/ballyhoo_verified_200.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "score is 200 of a possible 200|saved The Traveling Circus That Time Forgot"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 200,
   "max_score": 200,

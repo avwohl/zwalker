@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/plundered.z3",
+  "story_sha256": "3ca0810d1132de6fcd41ecb2c616f5f60c029ee1264e8757fcc274972af069b2",
   "walkthrough": "walkthroughs/plundered_verified_25.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "25",
+    "WIN_TEXT": "earning the title, \"Happily Ever After\\.\""
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 25,
   "max_score": 25,

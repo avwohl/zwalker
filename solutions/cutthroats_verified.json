@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/cutthroats.z3",
+  "story_sha256": "7b163a675a494a6373fc98742d02c11dc11d6e4178c3caeaadf6f250c90c5e1a",
   "walkthrough": "walkthroughs/cutthroats_verified_250.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "250",
+    "WIN_TEXT": "hope his soul is resting a little easier"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 250,
   "max_score": 250,

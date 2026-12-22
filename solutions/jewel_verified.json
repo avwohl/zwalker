@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/jewel.z5",
+  "story_sha256": "59f600b6e55e7cf0b55edd8145fa80202b0b85d3c1eef9989796926962f21bd2",
   "walkthrough": "walkthroughs/jewel_verified_90.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "90",
+    "WIN_TEXT": "the lingering scent of foolish dreams"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 90,
   "max_score": 90,

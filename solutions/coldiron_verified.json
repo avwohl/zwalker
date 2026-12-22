@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/coldiron.z8",
+  "story_sha256": "5811d4d2e31a782d2d2670dc13c3642eb688eee34651fbdfc6cc7523fde53d19",
   "walkthrough": "walkthroughs/coldiron_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "banish the fears of a lonely old Reverend.*\\*\\*\\* The End \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/hollywood.z3",
+  "story_sha256": "39845a4c71ed6fd97be3fec337bc49545c8ac7ddd33547128a94bc53ae6c958f",
   "walkthrough": "walkthroughs/hollywood_verified_150.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "150"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 150,
   "max_score": 150,

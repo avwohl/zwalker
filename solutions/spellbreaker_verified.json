@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/spellbreaker.z3",
+  "story_sha256": "e274e4ea6da1224eeb1ad2050bf55c3998426b4de49daa2d04f0fccbd9f987ae",
   "walkthrough": "walkthroughs/spellbreaker_verified_600.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "600"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 600,
   "max_score": 600,

@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/acorncourt.z5",
+  "story_sha256": "7b13c904bf7608fa0de902ce7ecd5fcd0e026f293fc67baa87b99a35a3190c9e",
   "walkthrough": "walkthroughs/acorncourt_verified_30.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "30",
+    "WIN_TEXT": "\\*\\*\\* You have won \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 30,
   "max_score": 30,

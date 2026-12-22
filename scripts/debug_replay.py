@@ -15,8 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from zwalker.walker import GameWalker  # noqa: E402
-from replay_solve import load_commands, normalize, DEATH_MARKERS  # noqa: E402
+from zwalker.replay import boot, command, is_death, load_commands, normalize  # noqa: E402
 
 
 def main():
@@ -34,27 +33,24 @@ def main():
 
     data = open(a.game, "rb").read()
     cmds = load_commands(a.walkthrough)
-    w = GameWalker(data)
-    out = w.start()
+    vm, out = boot(data, a.seed)
     if a.start == 0 and not a.quiet:
         print(f"=== START ===\n{out}\n")
-    w.vm.rng.seed(a.seed)
-    prev = w.vm.get_score()
+    prev = vm.get_score()
 
     for i, raw in enumerate(cmds):
         if a.end is not None and i > a.end:
             break
-        r = w.try_command(normalize(raw))
-        text = (r.output if r is not None and hasattr(r, "output") else "") or ""
-        score = w.vm.get_score()
-        turns = w.vm.get_turns()
+        text = command(vm, normalize(raw))
+        score = vm.get_score()
+        turns = vm.get_turns()
         show = not a.quiet and i >= a.start
         flag = ""
         if score != prev:
             flag += f"  [SCORE {prev}->{score}]"
             prev = score
         low = text.lower()
-        if any(m in low for m in DEATH_MARKERS):
+        if is_death(text):
             flag += "  [DEATH]"
         if "i don't know the word" in low or "you can't see any" in low \
                 or "you used the word" in low or "there was no verb" in low:
@@ -67,8 +63,8 @@ def main():
             print(f"*** died at command {i}: {raw!r} (seed {a.seed})")
             break
 
-    print(f"\n=== END: score {w.vm.get_score()}/{w.max_score} "
-          f"turns {w.vm.get_turns()} seed {a.seed} ===")
+    print(f"\n=== END: score {vm.get_score()}/{vm.get_max_score(out)} "
+          f"turns {vm.get_turns()} seed {a.seed} ===")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,19 @@
 {
   "game": "games/zcode/zork_iii.z3",
+  "story_sha256": "b637a242865d059890184164ce8dec28554cc80901dcbf26c740b2d1ed0d4eb8",
   "walkthrough": "walkthroughs/zork3_verified_7.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "you have at last completed your quest in ZORK"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 7,
   "max_score": 7,
   "won": true,
   "died": false,
-  "win_text_seen": false,
-  "turns": 241,
+  "win_text_seen": true,
+  "turns": 242,
   "num_commands": 216,
   "score_timeline": [
     {

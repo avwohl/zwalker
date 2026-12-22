@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/suspended.z3",
+  "story_sha256": "e499cef6be2af274937591bf05ba275f4b383fb35ee8f0e1e9f47b940275d655",
   "walkthrough": "walkthroughs/suspended_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "successfully\\s+completed\\s+your\\s+task,\\s+bringing\\s+the\\s+Filtering\\s+Computers\\s+back\\s+into\\s+balance"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

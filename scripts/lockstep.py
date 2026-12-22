@@ -2,10 +2,10 @@
 """Lockstep differ: run the OFFICIAL binary and the zorkie build side by side
 through a verified route, comparing ROOM (status-line object, variable 16 = the
 first global) and SCORE (variable 17 = second global) after every command.
-The first divergence IS the next compiler bug (see WIP.md).
+Investigate the first divergence for a revision, route or compiler difference.
 
 Usage:
-    python3 scripts/lockstep.py <official.z3> <zorkie.z3> <walkthrough.txt> [seed] [--ctx N]
+    python3 scripts/lockstep.py <official.z3> <zorkie.z3> <walkthrough.txt> [seed]
 
 Prints a PASS line per N commands, and on divergence: the command index, the
 command, both room/score states, and both interpreters' last outputs.
@@ -15,37 +15,18 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from zwalker.walker import GameWalker  # noqa: E402
+from zwalker.replay import boot, command, load_commands, normalize  # noqa: E402
 
 
-def state(w):
-    """(room-name, score) from the V3 status-line globals."""
-    vm = w.vm
-    m = vm.memory
-    gtab = (m[0x0C] << 8) | m[0x0D]
-    g16 = (m[gtab] << 8) | m[gtab + 1]
-    g17 = (m[gtab + 2] << 8) | m[gtab + 3]
-    try:
-        room = vm.get_object_name(g16)
-    except Exception:  # noqa: BLE001
-        room = f"<obj#{g16}>"
-    return room, g17
-
-
-def load_cmds(path):
-    cmds = []
-    for line in open(path):
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        cmds.append(line)
-    return cmds
+def state(vm):
+    """Room name and score where the VM can identify both values."""
+    return vm.get_current_room_name(), vm.get_score()
 
 
 def step(w, cmd):
     """Run one command; return (output, fault)."""
     try:
-        return w.try_command(cmd, skip_if_tried=False).output, None
+        return command(w, normalize(cmd)), None
     except Exception as e:  # noqa: BLE001
         return "", f"{type(e).__name__}: {e}"
 
@@ -54,16 +35,12 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     official, zorkie_build, wt = args[0], args[1], args[2]
     seed = int(args[3]) if len(args) > 3 else 1
-    cmds = load_cmds(wt)
-
-    wa = GameWalker(open(official, "rb").read())
-    wa.vm.rng.seed(seed)
-    wa.start()
-    wb = GameWalker(open(zorkie_build, "rb").read())
-    wb.vm.rng.seed(seed)
-    wb.start()
-
-    ra_out = rb_out = "(boot)"
+    cmds = load_commands(wt)
+    if not cmds:
+        print("Empty walkthrough")
+        return 1
+    wa, ra_out = boot(Path(official).read_bytes(), seed)
+    wb, rb_out = boot(Path(zorkie_build).read_bytes(), seed)
     for i, cmd in enumerate(cmds):
         pa_out, pb_out = ra_out, rb_out
         ra_out, fa = step(wa, cmd)

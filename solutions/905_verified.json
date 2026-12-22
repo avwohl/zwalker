@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/905.z5",
+  "story_sha256": "0f41ff7811668e236060b399ced1cd0481c1bb624a8876fc7e16dc58816f1ecb",
   "walkthrough": "walkthroughs/905_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "You have left Las Mesas"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

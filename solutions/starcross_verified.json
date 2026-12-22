@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/starcross.z3",
+  "story_sha256": "c7dac463c3a51170f82d68e389202a9ab7cc385ebf2239b83e721986e9522768",
   "walkthrough": "walkthroughs/starcross_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "400"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 400,
   "max_score": 400,

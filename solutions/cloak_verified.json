@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/cloak.z3",
+  "story_sha256": "2503c6c6ae2e5b65653846ea45ad8d1f583146e490356bf82cea669f27fdbe80",
   "walkthrough": "walkthroughs/cloak_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "message simply reads: \"You win"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

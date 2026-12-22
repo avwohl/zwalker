@@ -1,4 +1,5 @@
 #% MAX_SCORE: 400
+#% WIN_TEXT: you have conquered the Wizard of Frobozz
 # Zork II — "The Wizard of Frobozz" (Infocom Release 63, serial 860811, Z-machine V3)
 # VERIFIED COMPLETE SOLVE: 400/400, won=True, died=False
 #

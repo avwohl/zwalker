@@ -10,17 +10,12 @@ This is the top rung of the strength ladder in docs/ZORKIE_TESTING.md:
     L1  boots       -- the compiled .z loads and runs GO in zwalker without crashing.
     L2  plays+wins  -- replay a source-matched walkthrough to a verified win.   <== this script
 
-Why a *source-matched* walkthrough and not one of the 50 verified solves in
-walkthroughs/: those target the RELEASED Infocom binaries, which are a different
-build than compile(historicalsource ZIL) -- different release/serial, object
-numbers, scoring globals, RNG stream, and ending text. See docs/ZORKIE_TESTING.md.
-So each entry here pairs a ZIL source with a walkthrough recorded against a build
-OF THAT SOURCE (its win is asserted by a `#% WIN_TEXT` header directive).
+Published binaries and compiled ZIL can differ in release, serial, object
+numbers, scoring globals, RNG stream and ending text. Pair each source with
+a walkthrough tested on the compiled story. See docs/SEARCH.md.
 
-The reference build (a ZILF or official golden .z, when we have one) is tested too,
-so a red result tells you *which* half failed: if the reference wins but zorkie
-does not, zorkie miscompiled the source; if neither wins, the source itself isn't
-winnable as preserved (a provenance problem, not a compiler bug).
+Use the published route for a released reference. A mismatch can come from
+different revisions, a stale route, an interpreter bug or a compiler bug.
 
 Usage:
     python3 scripts/test_zorkie_game.py            # all registered games
@@ -28,7 +23,6 @@ Usage:
     python3 scripts/test_zorkie_game.py --keep      # keep compiled artifacts
 """
 import argparse
-import importlib.util
 import os
 import subprocess
 import sys
@@ -41,14 +35,9 @@ sys.path.insert(0, str(REPO))
 # ZORKIE env var overrides the compiler checkout -- lets the suite run against
 # an isolated worktree (e.g. gating a branch, or a strict-mode sweep while the
 # main checkout is busy) without touching this file.
-ZORKIE = Path(os.environ.get("ZORKIE", str(Path.home() / "src" / "zorkie")))
+ZORKIE = Path(os.environ.get("ZORKIE", REPO.parent / "zorkie")).resolve()
 
-from zwalker.walker import GameWalker  # noqa: E402
-
-# Reuse replay_solve's verifier (solve/run_once) without a package import.
-_spec = importlib.util.spec_from_file_location("replay_solve", REPO / "scripts" / "replay_solve.py")
-rs = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(rs)
+from zwalker import replay as rs  # noqa: E402
 
 
 # Registry of source-build test targets. `zil` is the ZIL source; `walkthrough` is
@@ -384,8 +373,7 @@ def compile_zilf(zil: Path, out: Path, version: int):
 def boots(zpath: Path):
     """L1: does the compiled story file load and run GO without crashing?"""
     try:
-        w = GameWalker(open(zpath, "rb").read())
-        w.start()
+        rs.boot(zpath.read_bytes(), 1)
         return True, None
     except Exception as e:  # noqa: BLE001
         return False, str(e)
@@ -400,7 +388,10 @@ def test_build(label: str, zpath: Path, walkthrough: Path, seeds: int):
     ok, err = boots(zpath)
     if not ok:
         return {"label": label, "level": "L1", "pass": False, "detail": f"boot crash: {err}"}
-    best = play(zpath, walkthrough, seeds)
+    try:
+        best = play(zpath, walkthrough, seeds)
+    except (OSError, ValueError, rs.ZMachineError) as exc:
+        return {"label": label, "level": "L2", "pass": False, "detail": str(exc)}
     detail = f"score {best['score']}/{best['max_score']} died={best['died']} seed={best['seed']} ({best['num_commands'] if 'num_commands' in best else len(best['commands'])} cmds)"
     return {"label": label, "level": "L2", "pass": best["won"], "detail": detail}
 
@@ -412,7 +403,7 @@ def test_game(name: str, spec: dict, workdir: Path):
     rows = []
 
     # zorkie (the unit under test)
-    zk = workdir / f"{name}_zorkie.z{spec['version']}"
+    zk = workdir / f"{name}.z{spec['version']}"
     ok, detail = compile_zorkie(spec["zil"], zk, spec["version"])
     if ok:
         rows.append(test_build("zorkie", zk, spec["walkthrough"], spec["seeds"]))
@@ -428,25 +419,22 @@ def test_game(name: str, spec: dict, workdir: Path):
         rows.append({"label": "zilf(fresh)", "level": "compile", "pass": False, "detail": f"COMPILE FAILED: {detail}"})
     # ok is None -> zilf absent; the committed reference below covers the oracle.
 
+    # Published and compiled builds may need different routes and seeds.
+    from scripts.build_manifest import published_routes
     ref = spec.get("reference")
     if ref and Path(ref).exists():
-        rows.append(test_build("reference (ZILF golden)", Path(ref), spec["walkthrough"], spec["seeds"]))
+        routes = published_routes(ref)
+        if routes:
+            route = REPO / "walkthroughs" / routes[0]
+            rows.append(test_build("published", ref, route, 4))
 
     for r in rows:
         verdict = "PASS" if r["pass"] else ("COMPILE-FAIL" if r["level"] == "compile" else "FAIL")
         print(f"    {r['label']:24} [{r['level']:7}] {verdict:12} {r['detail']}")
 
     zwins = next((r for r in rows if r["label"] == "zorkie"), None)
-    refwins = next((r for r in rows if r["label"].startswith("reference")), None)
-    if zwins and zwins["pass"]:
-        print("  => zorkie build PLAYS AND WINS (L2 pass).")
-    elif refwins and refwins["pass"]:
-        print("  => reference wins but zorkie does not: the source is winnable, so this is a "
-              "zorkie compiler bug. Diff the compiled .z against the golden "
-              "(zorkie tests/test-games/compare-zcode.sh) and the score_timeline step where it desyncs.")
-    else:
-        print("  => neither build wins: check the source's own preservation (a provenance "
-              "issue) before blaming zorkie.")
+    if not zwins or not zwins["pass"]:
+        print("  Check the compiler output, source revision and walkthrough for the failed build.")
     return rows
 
 

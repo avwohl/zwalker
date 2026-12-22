@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/lgop.z3",
+  "story_sha256": "0528b5117c26b59e258542bbb7cf10910d9b3b260db9dc59dcde2e9028fbf901",
   "walkthrough": "walkthroughs/lgop_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "Earth\\s+is\\s+safe\\s+from\\s+the\\s+threat\\s+of\\s+the\\s+Leather\\s+Goddesses"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 321,
   "max_score": null,

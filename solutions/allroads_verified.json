@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/allroads.z5",
+  "story_sha256": "f61a758243bb2f115552d2b0404eabbf8f8e02a2f52b71fc2781ca25fc627516",
   "walkthrough": "walkthroughs/allroads_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "\\*\\*\\* You rest \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 36,
   "max_score": null,

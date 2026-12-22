@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/stationfall.z3",
+  "story_sha256": "55983c43da044e4b49206012c0fe536fbcd9aa1f291f60431d02b836e8cc9094",
   "walkthrough": "walkthroughs/stationfall_verified_80.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "80"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 80,
   "max_score": 80,

@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/hhgg.z3",
+  "story_sha256": "579599e82e2c0d1cef73ec8db9d74ded1d7868f8d85d88d65c2fbe6abd979421",
   "walkthrough": "walkthroughs/hhgg_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "one single foot on the ancient dust"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 400,
   "max_score": 400,

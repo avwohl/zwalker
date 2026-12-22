@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/library.z5",
+  "story_sha256": "b3665eaf5e30520355a1f07657ffbd69e967ecb53942f86913d044e65fa30e11",
   "walkthrough": "walkthroughs/library_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "investor who loves IF, and you write a wildly successful game"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 1,
   "max_score": null,

@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/sorcerer.z3",
+  "story_sha256": "f7e1030b54059826196354ff3af09f69b3884af3ee55bd471ea5586e826ba5bf",
   "walkthrough": "walkthroughs/sorcerer_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "400"
+  },
+  "literal": false,
   "rng_seed": 2,
   "score": 400,
   "max_score": 400,

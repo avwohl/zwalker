@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/dreamhold.z8",
+  "story_sha256": "399dbfb92024d2a702029dd1921a1023569888941683d953d3755d6856ce2941",
   "walkthrough": "walkthroughs/dreamhold_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "The end \\*\\*\\*.*seven additional discoveries beyond the riddle of the masks"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

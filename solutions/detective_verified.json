@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/detective.z5",
+  "story_sha256": "f6b0b9b5f4ff8890ab481b11e63ea18350b43640c88a9b8c23d6a2b269f9a040",
   "walkthrough": "walkthroughs/detective_verified_360.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "360",
+    "WIN_TEXT": "\\*\\*\\* You have won \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 360,
   "max_score": 360,

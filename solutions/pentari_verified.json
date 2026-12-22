@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/pentari.z5",
+  "story_sha256": "bbc8b30fa17089166698ed22740ab15be179babebec5252d07eb5260f1aa1316",
   "walkthrough": "walkthroughs/pentari_verified_70.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "70",
+    "WIN_TEXT": "\\*\\*\\*\\s*You have won\\s*\\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 3,
   "score": 70,
   "max_score": 70,

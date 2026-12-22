@@ -4,9 +4,12 @@ zwalker CLI - Automated walkthrough generator for Z-machine games
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
-from .zmachine import ZMachine
+from .zmachine import ZMachine, ZMachineError
+from .replay import load_commands, save_solution, solve
+from .search import search
 from .walker import GameWalker
 
 
@@ -224,11 +227,65 @@ def cmd_play(args):
     return 0
 
 
+def cmd_solve(args):
+    """Find a command sequence and verify the result in a new VM."""
+    inputs = [args.game]
+    if args.commands:
+        inputs.append(args.commands)
+    if args.out and args.out.resolve() in [p.resolve() for p in inputs]:
+        raise ValueError("Choose an output file separate from the inputs")
+    result = search(
+        args.game.read_bytes(), seed=args.seed, max_depth=args.max_depth,
+        max_attempts=args.max_attempts, win_text=args.win_text,
+        max_score=args.max_score, exact=args.exact, strategy=args.strategy,
+        commands=load_commands(args.commands) if args.commands else None,
+    )
+    print(f"{result.attempts} attempts, {result.states} states, {result.faults} VM errors")
+    if result.solution is None:
+        print("No verified solution within the search limits.")
+        return 1
+    best = result.solution
+    print(f"Verified {len(best['commands'])} commands at seed {best['seed']}")
+    for cmd in best["commands"]:
+        print(cmd)
+    if args.out:
+        save_solution(args.out, args.game, best)
+        print(f"Saved {args.out}")
+    return 0
+
+
+def cmd_replay(args):
+    best = solve(args.game, args.walkthrough, args.seeds)
+    verdict = "Verified" if best["won"] else "Failed"
+    print(f"{verdict} at seed {best['seed']} after {len(best['commands'])} commands")
+    return 0 if best["won"] else 1
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="zwalker - Automated walkthrough generator for Z-machine games"
     )
     subparsers = parser.add_subparsers(dest="command", help="Commands")
+
+    search_parser = subparsers.add_parser("solve", help="Search for a win without a walkthrough")
+    search_parser.add_argument("game", type=Path)
+    search_parser.add_argument("--out", "-o", type=Path, help="Write a verified JSON walkthrough")
+    search_parser.add_argument("--seed", type=int, default=1, help="RNG seed (default 1)")
+    search_parser.add_argument("--max-depth", type=int, default=12, help="Command limit per path (default 12)")
+    search_parser.add_argument("--max-attempts", type=int, default=3000, help="Total command limit (default 3000)")
+    search_parser.add_argument("--win-text", help="Regular expression for the victory text")
+    search_parser.add_argument("--max-score", type=int, help="Required final score")
+    search_parser.add_argument("--commands", type=Path, help="Use only the actions in a file, one per line")
+    search_parser.add_argument("--strategy", choices=("standard", "novelty", "fast"), default="standard",
+                               help="Prioritize new rooms and object changes with novelty or fast. Fast requires Jericho.")
+    search_parser.add_argument("--exact", action="store_true", help="Keep distinct timers, input buffers and RNG states")
+    search_parser.set_defaults(func=cmd_solve)
+
+    replay_parser = subparsers.add_parser("replay", help="Check a text or JSON walkthrough")
+    replay_parser.add_argument("game", type=Path)
+    replay_parser.add_argument("walkthrough", type=Path)
+    replay_parser.add_argument("--seeds", type=int, default=4, help="Seeds to try for an unseeded route (default 4)")
+    replay_parser.set_defaults(func=cmd_replay)
 
     # explore command
     explore_parser = subparsers.add_parser(
@@ -297,7 +354,10 @@ def main():
         parser.print_help()
         return 1
 
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, ValueError, re.error, ZMachineError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

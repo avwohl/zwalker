@@ -23,6 +23,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+fast = ["jericho"]
 ai = [
     "anthropic>=0.7.0",
     "openai>=1.0.0",
@@ -38,3 +39,6 @@ zwalker = "zwalker.cli:main"
 where = ["."]
 include = ["zwalker*"]
 exclude = ["tests*", "docs*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

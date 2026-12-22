@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/photopia.z5",
+  "story_sha256": "ba14a14dfdede4b7ad97846c13ca0ea07048334ac767649d9aa84add7fae20a5",
   "walkthrough": "walkthroughs/photopia_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "PHOTOPIA\\s+by Adam Cadre"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 2,
   "max_score": null,

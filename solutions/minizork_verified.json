@@ -1,7 +1,10 @@
 {
   "game": "games/zcode/minizork.z3",
+  "story_sha256": "c74f01a232e8df4b05d7ebcba14870143f49b3c9a25f194f7a7d2c69e31ea4a6",
   "walkthrough": "walkthroughs/minizork_verified_350.txt",
   "solver": "replay+seed",
+  "directives": {},
+  "literal": false,
   "rng_seed": 1,
   "score": 350,
   "max_score": 350,

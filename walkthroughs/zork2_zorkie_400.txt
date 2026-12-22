@@ -1,5 +1,5 @@
 #% MAX_SCORE: 400
-#% WIN_TEXT: carefully drawn magical runes
+#% WIN_TEXT: you have conquered the Wizard of Frobozz
 # Zork II -- zorkie build of the preserved (historicalsource) zork2 ZIL source,
 # compiled with PROPDEF defaults honored: item SIZEs are real, so carry limits
 # (weight + the >7-item probabilistic take-fumble) actually bind, unlike the

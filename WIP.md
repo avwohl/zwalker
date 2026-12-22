@@ -1,5 +1,7 @@
 # WIP — zorkie ↔ zwalker: compile & solve real Infocom games
 
+> Historical notes. See [Search and replay](docs/SEARCH.md) for current commands and results.
+
 Session handoff / resume state. Primary repos:
 - **zwalker** `~/src/zwalker` (interpreter + verifier + L2 harness)
 - **zorkie**  `~/src/zorkie` (the ZIL compiler being fixed)

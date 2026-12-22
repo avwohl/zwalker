@@ -69,11 +69,10 @@
         <a href="index.html" class="back-link">&larr; Back to Main</a>
 
         <section>
-            <h2>Verified Complete Solves (50)</h2>
-            <p>These walkthroughs play the game start to finish for a perfect score,
-               verified by deterministic replay (<code>scripts/replay_solve.py</code>)
-               against a fixed RNG seed. The JSON includes the full command list and
-               a step-by-step score timeline; the text file is a plain command script.</p>
+            <h2>Verified Complete Solves (52)</h2>
+            <p>Each walkthrough reaches the target score or the specified victory text.
+               The JSON file contains the commands, story digest, RNG seed and score changes.
+               The text file contains a command script.</p>
             <table>
                 <tr>
                     <th>Game</th>
@@ -134,7 +133,7 @@
         <td class="status-good">win (unscored)</td>
         <td>Yes</td>
         <td>0</td>
-        <td>623</td>
+        <td>607</td>
         <td>1</td>
         <td><a href="solutions/amfv_verified.json">JSON</a> | <a href="walkthroughs/amfv_verified_win.txt">Text</a></td>
     </tr>
@@ -155,6 +154,15 @@
         <td>415</td>
         <td>1</td>
         <td><a href="solutions/ballyhoo_verified.json">JSON</a> | <a href="walkthroughs/ballyhoo_verified_200.txt">Text</a></td>
+    </tr>
+    <tr>
+        <td>booth</td>
+        <td class="status-good">100/100</td>
+        <td>Yes</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td><a href="solutions/booth_verified.json">JSON</a> | <a href="walkthroughs/booth_verified_100.txt">Text</a></td>
     </tr>
     <tr>
         <td>castle_adventure</td>
@@ -314,7 +322,7 @@
         <td class="status-good">100/100</td>
         <td>Yes</td>
         <td>310</td>
-        <td>306</td>
+        <td>302</td>
         <td>1</td>
         <td><a href="solutions/lurking_verified.json">JSON</a> | <a href="walkthroughs/lurking_verified_100.txt">Text</a></td>
     </tr>
@@ -353,6 +361,15 @@
         <td>110</td>
         <td>1</td>
         <td><a href="solutions/photopia_verified.json">JSON</a> | <a href="walkthroughs/photopia_verified_win.txt">Text</a></td>
+    </tr>
+    <tr>
+        <td>pick_up_the_phone_booth_and_dye</td>
+        <td class="status-good">20/20</td>
+        <td>Yes</td>
+        <td>4</td>
+        <td>4</td>
+        <td>1</td>
+        <td><a href="solutions/pick_up_the_phone_booth_and_dye_verified.json">JSON</a> | <a href="walkthroughs/pick_up_the_phone_booth_and_dye_verified_20.txt">Text</a></td>
     </tr>
     <tr>
         <td>planetfall</td>
@@ -511,8 +528,8 @@
         <td>zork1</td>
         <td class="status-good">350/350</td>
         <td>Yes</td>
-        <td>499</td>
-        <td>431</td>
+        <td>505</td>
+        <td>438</td>
         <td>3</td>
         <td><a href="solutions/zork1_verified.json">JSON</a> | <a href="walkthroughs/zork1_verified_350.txt">Text</a></td>
     </tr>
@@ -520,7 +537,7 @@
         <td>zork2</td>
         <td class="status-good">400/400</td>
         <td>Yes</td>
-        <td>416</td>
+        <td>419</td>
         <td>386</td>
         <td>2</td>
         <td><a href="solutions/zork2_verified.json">JSON</a> | <a href="walkthroughs/zork2_verified_400.txt">Text</a></td>
@@ -529,7 +546,7 @@
         <td>zork3</td>
         <td class="status-good">7/7</td>
         <td>Yes</td>
-        <td>241</td>
+        <td>242</td>
         <td>216</td>
         <td>1</td>
         <td><a href="solutions/zork3_verified.json">JSON</a> | <a href="walkthroughs/zork3_verified_7.txt">Text</a></td>
@@ -945,14 +962,15 @@
             <pre style="background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 8px; overflow-x: auto;">
 {
   "game": "games/zcode/zork1.z3",
+  "story_sha256": "37084966477d...",
   "walkthrough": "walkthroughs/zork1_verified_350.txt",
   "solver": "replay+seed",
   "rng_seed": 3,
   "score": 350,
   "max_score": 350,
   "won": true,
-  "turns": 499,
-  "num_commands": 431,
+  "turns": 505,
+  "num_commands": 438,
   "score_timeline": [ { "step": 3, "command": "enter window", "score": 10 }, ... ],
   "commands": [ ... ]
 }</pre>

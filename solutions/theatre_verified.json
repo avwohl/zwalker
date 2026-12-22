@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/theatre.z5",
+  "story_sha256": "0fc8bdbfe929585cd0bb35883f511af5a61053f7fc8dfabdb32c7f10de5b7d80",
   "walkthrough": "walkthroughs/theatre_verified_50.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "50",
+    "WIN_TEXT": "You have won.*fifty out of a possible fifty"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 50,
   "max_score": 50,

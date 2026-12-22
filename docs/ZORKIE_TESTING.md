@@ -1,5 +1,7 @@
 # Testing Zorkie with ZWalker's Verified Solves
 
+> Historical notes. See [Search and replay](SEARCH.md) for current commands and results.
+
 ## Why this note
 
 [Zorkie](https://github.com/avwohl/zorkie) is a from-scratch Python compiler for

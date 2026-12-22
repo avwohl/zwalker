@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/infidel.z3",
+  "story_sha256": "739570dd8c998a7e9bc9fd4e016139e2c5679e47d6feab2daeb1bca0bc0c23b7",
   "walkthrough": "walkthroughs/infidel_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "400",
+    "WIN_TEXT": "But it cost you your life"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 400,
   "max_score": 400,

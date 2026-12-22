@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/wishbringer.z3",
+  "story_sha256": "632c4687dba17fe2bc0fced72d499a27ee3e2a95e320fc587f82501f2be9cb40",
   "walkthrough": "walkthroughs/wishbringer_verified_100.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "100"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 100,
   "max_score": 100,

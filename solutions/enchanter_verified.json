@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/enchanter.z3",
+  "story_sha256": "bc9b99be980a1aa67c1aef89d4e5878f1f03edab62fe43ae23b2f7e2c41b1dc8",
   "walkthrough": "walkthroughs/enchanter_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "400"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 400,
   "max_score": 400,

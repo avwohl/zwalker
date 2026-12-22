@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/balances.z5",
+  "story_sha256": "10e717578f85200c6aadc8149d95e43f7b6c09fb473770d309a0d6afe3b29538",
   "walkthrough": "walkthroughs/balances_verified_51.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "51",
+    "WIN_TEXT": "\\*\\*\\* You have won \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 51,
   "max_score": 51,

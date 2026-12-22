@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/lostpig.z8",
+  "story_sha256": "7bffe25e933aa22a2b1e9bfc8073bee5687d79a70394da19e50bfed5755368c4",
   "walkthrough": "walkthroughs/lostpig_verified_7.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "7",
+    "WIN_TEXT": "Grunk bring pig back to farm and make new friend"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 7,
   "max_score": 7,

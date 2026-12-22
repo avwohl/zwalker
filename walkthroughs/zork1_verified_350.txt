@@ -1,3 +1,5 @@
+#% MAX_SCORE: 350
+#% WIN_TEXT: the first part of the ZORK trilogy
 # ===== TRIP A: setup, egg, tools, troll, give egg to thief, bank coins =====
 south
 east
@@ -439,3 +441,11 @@ put emerald in case
 put scarab in case
 put torch in case
 score
+# Follow the secret path into the Stone Barrow.
+take map
+east
+east
+south
+west
+southwest
+west

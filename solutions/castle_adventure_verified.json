@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/castle_adventure.z8",
+  "story_sha256": "f3bbc1f355019a8137f20c56e7bec17c42206cf9c09ad00779d8a5e3b4209c2d",
   "walkthrough": "walkthroughs/castle_adventure_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "all because you showed kindness to a pesky magpie!.*\\*\\*\\* The End \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

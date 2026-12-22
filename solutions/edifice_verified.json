@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/edifice.z5",
+  "story_sha256": "2803fbef240e62dc6fb259109406c1a228aa41bd2c83ecc8a3f34575463d863f",
   "walkthrough": "walkthroughs/edifice_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "continuing to discover new things.*visited four levels of the Edifice and solved three"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

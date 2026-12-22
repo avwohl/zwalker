@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/deephome.z5",
+  "story_sha256": "fdae5bd090fda6fc1b0390051531190968e04355060153ad5b2ab6b75a387b31",
   "walkthrough": "walkthroughs/deephome_verified_300.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "\\*\\*\\* You have won \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 10,
   "max_score": null,

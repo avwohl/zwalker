@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/adventureland.z5",
+  "story_sha256": "45a3840cdba26e3742c0ad3797ffaf7bd2eb284edee6b433e41fc908c283e930",
   "walkthrough": "walkthroughs/adventureland_verified_100.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "100",
+    "WIN_TEXT": "you have solved Scott Adams"
+  },
+  "literal": false,
   "rng_seed": 3,
   "score": 100,
   "max_score": 100,

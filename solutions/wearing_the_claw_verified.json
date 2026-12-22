@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/wearing_the_claw.z5",
+  "story_sha256": "76ceb0777c42378f6a787a3f8d6d5475d11f32630cb123eeedc92b820ffc57c3",
   "walkthrough": "walkthroughs/wearing_the_claw_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "save another foolish wizard"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

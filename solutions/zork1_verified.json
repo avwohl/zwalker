@@ -1,15 +1,21 @@
 {
   "game": "games/zcode/zork1.z3",
+  "story_sha256": "37084966477dff679282de42974b2077156b1bd68fad92a65d4ea94d8eb64d79",
   "walkthrough": "walkthroughs/zork1_verified_350.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "350",
+    "WIN_TEXT": "the first part of the ZORK trilogy"
+  },
+  "literal": false,
   "rng_seed": 3,
   "score": 350,
   "max_score": 350,
   "won": true,
   "died": false,
-  "win_text_seen": false,
-  "turns": 499,
-  "num_commands": 431,
+  "win_text_seen": true,
+  "turns": 505,
+  "num_commands": 438,
   "score_timeline": [
     {
       "step": 3,
@@ -658,6 +664,13 @@
     "put emerald in case",
     "put scarab in case",
     "put torch in case",
-    "score"
+    "score",
+    "take map",
+    "east",
+    "east",
+    "south",
+    "west",
+    "southwest",
+    "west"
   ]
 }

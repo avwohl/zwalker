@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/witness.z3",
+  "story_sha256": "f9114633540afa98c3bb97d1b07ffafd0c0aa20ce179d48aa7e5f46953e0904d",
   "walkthrough": "walkthroughs/witness_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "convicted Monica Linder of the murder of her father.*complete solution"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

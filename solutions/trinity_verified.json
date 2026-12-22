@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/trinity.z4",
+  "story_sha256": "8a647c645eee603ff469cd364277508a15f7b7f1c1363a0028ff28f6837d6149",
   "walkthrough": "walkthroughs/trinity_verified_100.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "100",
+    "WIN_TEXT": "You've completed the story of TRINITY"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 100,
   "max_score": 100,

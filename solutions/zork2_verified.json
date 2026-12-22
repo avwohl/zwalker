@@ -1,14 +1,20 @@
 {
   "game": "games/zcode/zork2.z3",
+  "story_sha256": "3ae7d5558943e9721f3e4b273c8a7faec1a03a604e1ae4ee1cde472c21cb24ac",
   "walkthrough": "walkthroughs/zork2_verified_400.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "400",
+    "WIN_TEXT": "you have conquered the Wizard of Frobozz"
+  },
+  "literal": false,
   "rng_seed": 2,
   "score": 400,
   "max_score": 400,
   "won": true,
   "died": false,
-  "win_text_seen": false,
-  "turns": 416,
+  "win_text_seen": true,
+  "turns": 419,
   "num_commands": 386,
   "score_timeline": [
     {

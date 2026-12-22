@@ -7,10 +7,9 @@ designed for automated game exploration and testing.
 
 import os
 import struct
-import copy
 import random
 from typing import Optional, List, Tuple, Callable, Any
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass
@@ -45,6 +44,14 @@ class CallFrame:
     num_args: int = 0  # Number of arguments passed to this routine
 
 
+@dataclass(frozen=True)
+class InputRequest:
+    """Operands of the suspended READ or READ_CHAR instruction."""
+    store_var: Optional[int]
+    text_buffer: Optional[int] = None  # None for READ_CHAR
+    parse_buffer: int = 0
+
+
 @dataclass
 class GameState:
     """Complete game state for save/restore"""
@@ -55,6 +62,13 @@ class GameState:
     locals: List[int]
     random_state: Any
     waiting_for_input: bool
+    pending_input: Optional[InputRequest]
+    finished: bool
+    char_buffer: str
+    streams: List[Tuple[int, bytes]]
+    undo: Optional[list]
+    player_object: Optional[int]
+    rooms_container: Optional[int]
 
 
 class ZMachineError(Exception):
@@ -210,10 +224,12 @@ class ZMachine:
         self.running = False
         self.finished = False
         self.waiting_for_input = False
-        self.pending_input_callback: Optional[Callable[[str], None]] = None
+        self.pending_input: Optional[InputRequest] = None
+        self._char_input_buffer = ""
 
         # Random number generator
         self.rng = random.Random()
+        self.deterministic = False
 
         # Debug
         self.debug = False
@@ -808,6 +824,27 @@ class ZMachine:
 
         return 0
 
+    def object_numbers(self) -> range:
+        """Estimate the table extent from the first property list.
+
+        Object records have no count. Walk only complete entries before
+        the lowest property pointer seen so far. Scanning beyond this point
+        can mistake ordinary prose for a player or an inventory item.
+        """
+        size = 9 if self.header.version <= 3 else 14
+        end = self.header.static_memory
+        number = 1
+        while True:
+            addr = self._get_object_address(number)
+            if not addr or addr + size > end:
+                break
+            prop = self.get_object_prop_addr(number)
+            if not addr + size <= prop < len(self.memory):
+                break
+            end = min(end, prop)
+            number += 1
+        return range(1, number)
+
     # Player and room detection
     def _detect_rooms_container(self) -> Optional[int]:
         """
@@ -824,9 +861,7 @@ class ZMachine:
         from collections import Counter
         parent_counts = Counter()
 
-        max_obj = 255 if self.header.version <= 3 else 2000
-
-        for obj_num in range(1, min(max_obj, 256)):
+        for obj_num in self.object_numbers():
             parent = self.get_object_parent(obj_num)
             if parent > 0:
                 # Count objects with multiple properties (likely rooms)
@@ -887,6 +922,33 @@ class ZMachine:
             return False
         return self.get_object_parent(obj_num) == rooms_container
 
+    def _inform_player(self, objects):
+        """Recognize the active actor even when a story replaces the self object."""
+        if (self.header.version < 5 or not objects or self.get_object_name(1) != "Class"
+                or self.header.globals + 128 > self.header.static_memory):
+            return None
+        words = [self._read_global(i + 16) for i in range(64)]
+        # Inform 7 stores two copies of the actor/location pair six words
+        # apart. Require agreement with the live object tree as well.
+        for i in range(22, 57):
+            actor, room = words[i:i+2]
+            if (actor in objects and room in objects and room > 4
+                    and words[i+6:i+8] == [actor, room]
+                    and self.get_object_parent(actor) == room):
+                return actor
+        # Inform 6 permits application globals before the library globals.
+        # Locate the object count and interpreter flags after the three
+        # status words. The player variable shifts across library releases.
+        for i in range(3, 40):
+            if words[i] != len(objects) or words[i+1] not in (256, 257):
+                continue
+            room = words[i-3]
+            if room in objects and room > 4:
+                for actor in words[i+15:i+17]:
+                    if actor in objects and self.get_object_parent(actor) == room:
+                        return actor
+        return None
+
     def detect_player_object(self) -> Optional[int]:
         """
         Detect the player object.
@@ -901,30 +963,43 @@ class ZMachine:
         if self._player_object is not None:
             return self._player_object
 
-        rooms_container = self._detect_rooms_container()
-        if rooms_container is None:
-            return None
-
-        # The full object range for this version (V1-3: up to 255, V4+: up to 2000).
-        max_obj = 255 if self.header.version <= 3 else 1000
-
-        # Pass 1: a name-matched player object ANYWHERE in the table. In Zork the
-        # protagonist is object "cretin" (obj 44), well past the old 1-30 cap, so
-        # restricting the scan misdetected an in-room scenery object as the player
-        # and broke get_inventory(). Prefer a name match in the whole table.
-        player_names = ['cretin', 'adventurer', 'protagonist', 'player', 'yourself']
-        for obj_num in range(1, max_obj + 1):
-            name = self.get_object_name(obj_num)
-            if name and any(n in name.lower() for n in player_names):
+        objects = self.object_numbers()
+        actor = self._inform_player(objects)
+        if actor:
+            self._player_object = actor
+            return actor
+        player_names = {"cretin", "adventurer", "protagonist", "player", "yourself",
+                        "(self object)", "you"}
+        for obj_num in objects:
+            if self.get_object_name(obj_num).lower() in player_names:
                 self._player_object = obj_num
                 return obj_num
+
+        # Inform 7 can print names through routines. The short names of
+        # both the player and the room can be empty in the object table.
+        base = self.header.dictionary
+        if (self.header.version >= 5 and 0 < base < len(self.memory) and objects
+                and self.get_object_name(1) == "Class"):
+            size = base + self.read_byte(base) + 1
+            if size + 3 <= len(self.memory):
+                stride, count = self.read_byte(size), self.read_word(size + 1)
+                if stride >= 6 and size + 3 + stride * count <= len(self.memory):
+                    alias = self._lookup_word("yourself", size + 3, stride, count)
+                    if alias:
+                        for obj_num in objects:
+                            if not self.get_object_parent(obj_num) or self.get_object_name(obj_num):
+                                continue
+                            addr, length = self._find_property(obj_num, 1)
+                            if any(self.read_word(i) == alias for i in range(addr, addr+length-1, 2)):
+                                self._player_object = obj_num
+                                return obj_num
 
         # Pass 2: the object whose parent is the CURRENT location object
         # (status-line global, var 16). The player always travels with the room,
         # so this is a reliable structural signal even without a name match.
         current_loc = self.read_word(self.header.globals)
         if current_loc > 0:
-            for obj_num in range(1, max_obj + 1):
+            for obj_num in objects:
                 if self.get_object_parent(obj_num) == current_loc:
                     # Prefer an object that itself contains things (the player
                     # holds inventory); otherwise accept the first in-room object.
@@ -932,7 +1007,7 @@ class ZMachine:
                     return obj_num
 
         # Pass 3 (legacy fallback): first object whose parent is any room.
-        for obj_num in range(1, 31):
+        for obj_num in objects[:30]:
             parent = self.get_object_parent(obj_num)
             if parent > 0 and self._is_room(parent):
                 self._player_object = obj_num
@@ -952,7 +1027,7 @@ class ZMachine:
         """
         # Method 1: Infocom convention - global 0 is the room
         room = self.read_word(self.header.globals)
-        if room > 0 and room < 1000:  # Reasonable object number
+        if 0 < room < 1000 and not (room <= 4 and self.get_object_name(1) == "Class"):
             # Verify it looks like a valid object
             try:
                 name = self.get_object_name(room)
@@ -968,7 +1043,7 @@ class ZMachine:
             if parent > 0 and parent < 1000:
                 try:
                     name = self.get_object_name(parent)
-                    if name and len(name) > 0:
+                    if name or not self.get_object_name(player):
                         return parent
                 except:
                     pass
@@ -1008,17 +1083,21 @@ class ZMachine:
         # Wishbringer r68: V-SCORE prints ,GSCORE (var 152) and ,GMOVES
         # (var 151); vars 17/18 hold the in-game clock.
         ('850501', 68): (152, 151),
+        # Wishbringer r69 moved both globals. SCORE reports 100 in 162 moves.
+        ('850920', 69): (231, 103),
         # Cutthroats r23: V-SCORE prints ,RATING (var 132; RATING-MAX is
         # var 130 = 250); vars 17/18 hold the in-game clock. Moves aren't
         # counted ("Moves themselves aren't counted." -- globals.zil), so
         # the turns slot maps to ,PRESENT-TIME (var 215), the master
         # minutes-since-midnight clock that advances 1 per turn.
         ('840809', 23): (132, 215),
+        ('840917', 25): (132, 215),
         # Trinity r15: V4+ games have no status-line convention at all, so
         # vars 17/18 are ordinary game data. Trinity's own SCORE verb prints
         # ,SCORE (var 170) and ,MOVES (var 149), verified against the game's
         # "[Your score is N points out of 100, in M moves.]" output.
         ('870628', 15): (170, 149),
+        ('860926', 12): (170, 149),
     }
 
     def _read_global(self, var_num: int) -> int:
@@ -1123,9 +1202,7 @@ class ZMachine:
         if rooms_container is None:
             return rooms
 
-        max_obj = 255 if self.header.version <= 3 else 2000
-
-        for obj_num in range(1, min(max_obj, 256)):
+        for obj_num in self.object_numbers():
             if self.get_object_parent(obj_num) == rooms_container:
                 name = self.get_object_name(obj_num)
                 if name:
@@ -1154,10 +1231,9 @@ class ZMachine:
             return []
 
         objects = []
-        max_obj = 255 if self.header.version <= 3 else 2000
         rooms = set(obj for obj, _ in self.get_all_rooms())
 
-        for obj_num in range(1, min(max_obj, 256)):
+        for obj_num in self.object_numbers():
             try:
                 if obj_num in rooms:
                     continue
@@ -1186,9 +1262,7 @@ class ZMachine:
             return []
 
         inventory = []
-        max_obj = 255 if self.header.version <= 3 else 2000
-
-        for obj_num in range(1, min(max_obj, 256)):
+        for obj_num in self.object_numbers():
             if self.get_object_parent(obj_num) == player:
                 name = self.get_object_name(obj_num)
                 if name:
@@ -1357,16 +1431,23 @@ class ZMachine:
         return result
 
     # State management
-    def save_state(self) -> GameState:
+    def save_state(self, *, include_undo: bool = True) -> GameState:
         """Save complete game state"""
         return GameState(
             memory=bytearray(self.memory[:self.header.static_memory]),
             pc=self.pc,
             stack=list(self.stack),
-            call_stack=[copy.copy(f) for f in self.call_stack],
+            call_stack=[replace(f, locals=f.locals.copy()) for f in self.call_stack],
             locals=list(self.locals),
             random_state=self.rng.getstate(),
-            waiting_for_input=self.waiting_for_input
+            waiting_for_input=self.waiting_for_input,
+            pending_input=self.pending_input,
+            finished=self.finished,
+            char_buffer=self._char_input_buffer,
+            streams=[(addr, bytes(buf)) for addr, buf in self._stream3_stack],
+            undo=self._undo_snapshots.copy() if include_undo else None,
+            player_object=self._player_object,
+            rooms_container=self._rooms_container,
         )
 
     def restore_state(self, state: GameState) -> None:
@@ -1374,15 +1455,20 @@ class ZMachine:
         self.memory[:self.header.static_memory] = state.memory
         self.pc = state.pc
         self.stack = list(state.stack)
-        self.call_stack = [copy.copy(f) for f in state.call_stack]
+        self.call_stack = [replace(f, locals=f.locals.copy()) for f in state.call_stack]
         self.locals = list(state.locals)
         self.rng.setstate(state.random_state)
         self.waiting_for_input = state.waiting_for_input
         # Clear output buffer since we're restoring to a previous state
         self.output_buffer = ""
-        # Clear pending input callback since it may reference old state
-        if not self.waiting_for_input:
-            self.pending_input_callback = None
+        self.pending_input = state.pending_input
+        self.finished = state.finished
+        self._char_input_buffer = state.char_buffer
+        self._stream3_stack = [[addr, bytearray(buf)] for addr, buf in state.streams]
+        if state.undo is not None:
+            self._undo_snapshots = state.undo.copy()
+        self._player_object = state.player_object
+        self._rooms_container = state.rooms_container
 
     def restart(self) -> None:
         """Restart game"""
@@ -1397,6 +1483,9 @@ class ZMachine:
         self.running = False
         self.finished = False
         self.waiting_for_input = False
+        self.pending_input = None
+        self._char_input_buffer = ""
+        self._stream3_stack = []
         self._undo_snapshots = []
 
     # Output
@@ -2202,18 +2291,7 @@ class ZMachine:
             # dropped so the NEXT full command lands on this line input.
             self._char_input_buffer = ""
             self.waiting_for_input = True
-            text_buffer = ops[0]
-            parse_buffer = ops[1] if len(ops) > 1 else 0
-
-            def handle_input(input_text: str):
-                self._process_input(input_text, text_buffer, parse_buffer)
-                if store_var is not None and self.header.version >= 5:
-                    # V5+ returns terminating character (13 for newline)
-                    self.set_variable(store_var, 13)
-                self.waiting_for_input = False
-                self.pending_input_callback = None
-
-            self.pending_input_callback = handle_input
+            self.pending_input = InputRequest(store_var, ops[0], ops[1] if len(ops) > 1 else 0)
             return False
 
         elif name == "print_char":
@@ -2225,7 +2303,9 @@ class ZMachine:
         elif name == "random":
             n = self._signed(ops[0])
             if n <= 0:
-                self.rng.seed(abs(n) if n < 0 else None)
+                # In deterministic tests, RANDOM 0 draws fresh seed material
+                # from the saved generator instead of the system clock.
+                self.rng.seed(-n if n < 0 else (self.rng.getrandbits(64) if self.deterministic else None))
                 self.set_variable(store_var, 0)
             else:
                 self.set_variable(store_var, self.rng.randint(1, n))
@@ -2309,42 +2389,14 @@ class ZMachine:
             # whole command per keypress and the game went permanently dead
             # (corpus sweep: sherbet.z5, curses-r14.z5). This matches dumb
             # frotz, which feeds read_char from the same stdin byte stream.
-            buf = getattr(self, "_char_input_buffer", "")
+            buf = self._char_input_buffer
             if buf:
                 self._char_input_buffer = buf[1:]
                 self.set_variable(store_var, ord(buf[0]))
             else:
                 self.waiting_for_input = True
 
-                def handle_char(input_text: str):
-                    # Line-oriented drivers cannot express a bare RETURN
-                    # keypress: blank lines are stripped from command scripts
-                    # before they reach the VM. Accept the literal words
-                    # "enter"/"return" as the RETURN key (code 13) so
-                    # raw-keypress menus (e.g. Theatre's journal reader) can
-                    # be driven from a plain command list.
-                    t = input_text.strip().lower() if input_text else ""
-                    if not input_text or t in ("enter", "return"):
-                        stream = "\r"
-                    elif len(input_text) == 1:
-                        # A single character is a KEYPRESS: no synthetic
-                        # RETURN. Menu-driven routes (amfv's PRISM interface)
-                        # send one key per command; appending CR made the
-                        # next read_char see ENTER and desynced the menus
-                        # (caught by the L2 confirm run).
-                        stream = input_text
-                    else:
-                        # A typed word implies the Enter that submitted it;
-                        # stream chars + CR so keypress gates that loop until
-                        # an accepted key ("press SPACE to begin") terminate
-                        # instead of eating one whole command per key.
-                        stream = input_text + "\r"
-                    self._char_input_buffer = stream[1:]
-                    self.set_variable(store_var, ord(stream[0]))
-                    self.waiting_for_input = False
-                    self.pending_input_callback = None
-
-                self.pending_input_callback = handle_char
+                self.pending_input = InputRequest(store_var)
                 return False
 
         elif name == "scan_table":
@@ -2445,7 +2497,8 @@ class ZMachine:
             # point self.pc already points just past this instruction, so a
             # later restore_undo resumes exactly here. Record this instruction's
             # store_var so restore_undo can land 2 into it (the resume value).
-            snapshot = self.save_state()
+            # An undo entry must not retain a chain of older undo histories.
+            snapshot = self.save_state(include_undo=False)
             self._undo_snapshots.append((snapshot, store_var))
             if len(self._undo_snapshots) > 16:
                 self._undo_snapshots.pop(0)
@@ -2679,8 +2732,24 @@ class ZMachine:
 
     def send_input(self, text: str) -> None:
         """Send input to waiting game"""
-        if self.waiting_for_input and self.pending_input_callback:
-            self.pending_input_callback(text)
+        request = self.pending_input
+        if not self.waiting_for_input or request is None:
+            return
+        if request.text_buffer is not None:
+            self._process_input(text, request.text_buffer, request.parse_buffer)
+            if request.store_var is not None and self.header.version >= 5:
+                self.set_variable(request.store_var, 13)
+        else:
+            # A single key has no implicit RETURN (e.g. AMFV menus). A
+            # longer line supplies a stream of keys followed by RETURN.
+            if not text or text.strip().lower() in ("enter", "return"):
+                text = "\r"
+            elif len(text) > 1:
+                text += "\r"
+            self._char_input_buffer = text[1:]
+            self.set_variable(request.store_var, ord(text[0]))
+        self.waiting_for_input = False
+        self.pending_input = None
 
     def get_output(self) -> str:
         """Get and clear output buffer"""

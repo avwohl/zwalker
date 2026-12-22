@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adaptive route harness for the ZORKIE build of zork1 (renovated Release 0).
 
-Plays walkthroughs/zork1_zorkie_route.txt against GameWalker under a pinned
+Plays walkthroughs/zork1_zorkie_route.txt in the interpreter under a pinned
 interpreter RNG seed, adapting the RNG-sensitive spots (troll/thief melee,
 heal-to-full waits, Frigid-River buoy drift) and RECORDING every command
 actually sent, so a winning recording replays deterministically through
@@ -21,12 +21,14 @@ Usage:
 import argparse
 import os
 import sys
+from pathlib import Path
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from zwalker.walker import GameWalker  # noqa: E402
+from zwalker.replay import boot, command  # noqa: E402
 
-GAME = os.path.expanduser('~/src/zorkie/builds/zork1_zorkie.z3')
+GAME = os.path.join(REPO, 'build', 'verified', 'zork1.z3')
+WIN_TEXT = 'the first part of the ZORK trilogy'
 ROUTE_FILE = os.path.join(REPO, 'walkthroughs', 'zork1_zorkie_route.txt')
 MAX_SCORE = 350
 
@@ -45,22 +47,17 @@ class Died(Exception):
 
 class Runner:
     def __init__(self, seed, verbose=False, game=GAME):
-        self.walker = GameWalker(open(game, 'rb').read())
-        self.walker.vm.rng.seed(seed)
-        self.walker.start()
+        self.vm, _ = boot(Path(game).read_bytes(), seed)
         self.seed = seed
         self.verbose = verbose
         self.sent = []
         self.last = ''
 
     def score(self):
-        m = self.walker.vm.memory
-        gtab = (m[0x0C] << 8) | m[0x0D]
-        v = (m[gtab + 2] << 8) | m[gtab + 3]
-        return v - 0x10000 if v & 0x8000 else v
+        return self.vm.get_score()
 
     def send(self, cmd):
-        out = self.walker.try_command(cmd, skip_if_tried=False).output
+        out = command(self.vm, cmd)
         self.sent.append(cmd)
         self.last = out
         low = out.lower()
@@ -140,11 +137,11 @@ def main():
         sc = r.score()
         print(f"seed {seed}: finished route, score {sc}/{MAX_SCORE}, "
               f"{len(r.sent)} cmds, final output: {r.last.strip()[:90]!r}")
-        if sc == MAX_SCORE:
+        if sc == MAX_SCORE and WIN_TEXT in r.last:
             if a.out:
                 with open(a.out, 'w') as f:
                     f.write(f"#% MAX_SCORE: {MAX_SCORE}\n")
-                    f.write("#% WIN_TEXT: rank of Master Adventurer\n")
+                    f.write(f"#% WIN_TEXT: {WIN_TEXT}\n")
                     f.write(f"# ZORK 1 compiled FROM SOURCE by zorkie (renovated Release 0)\n"
                             f"# -- complete solve recorded by solve_zork1_zorkie_adaptive.py\n"
                             f"# at interpreter RNG seed {seed}; {len(r.sent)} commands.\n"
@@ -154,7 +151,7 @@ def main():
                         f.write(c + "\n")
                 print(f"WROTE {a.out} ({len(r.sent)} cmds, seed {seed})")
             return 0
-    print("no seed completed the route at full score")
+    print("no seed reached the Stone Barrow ending at full score")
     return 1
 
 

@@ -1,10 +1,11 @@
 # A Mind Forever Voyaging (Infocom, Steve Meretzky; Release 79 / Serial 851122, Z-machine V4)
+# Direct VM replay omits blocked moves that the old walker rolled back.
 # VERIFIED COMPLETE SOLVE: won=True (win text), died=False
 #
 # Reproduce with the RNG-pinned replay harness (free, no API):
 #   cd ~/src/zwalker
 #   python3 scripts/replay_solve.py games/zcode/amfv.z4 walkthroughs/amfv_verified_win.txt --seeds 4
-#   => amfv_verified_win.txt: VERIFIED -4134/None at seed 1 | 623 cmds | died=False | won=True
+#   => amfv_verified_win.txt: VERIFIED -4134/None at seed 1 | 607 cmds | died=False | won=True
 #   (the "-4134" is expected: AMFV has no score, so the harness prints the
 #   raw value of Z-machine global 17, which this game uses for other state)
 #
@@ -143,7 +144,6 @@ s
 w
 s
 w
-in
 look
 unlock door with key
 in
@@ -247,7 +247,6 @@ w
 unlock door with key
 in
 open door
-n
 record on
 look through window
 record off
@@ -421,7 +420,6 @@ record on
 read list of titles
 record off
 se
-w
 n
 w
 w
@@ -453,23 +451,11 @@ look
 look
 look
 record off
-s
 e
-e
-nw
 look
 record on
 read banned list
 record off
-se
-n
-n
-ne
-n
-n
-w
-w
-n
 n
 record on
 look
@@ -665,5 +651,4 @@ look
 look
 look
 look
-z
 z

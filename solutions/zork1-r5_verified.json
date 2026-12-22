@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/zork1-r5.z1",
+  "story_sha256": "da1bcf1d47ab0f697b895bc38eaf8f0cafdc4d0534d11a2c4ad2fd57551cfb78",
   "walkthrough": "walkthroughs/zork1-r5_verified_350.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "350",
+    "WIN_TEXT": "gained the mastery of the first part of the Great Underground Empire"
+  },
+  "literal": false,
   "rng_seed": 4,
   "score": 350,
   "max_score": 350,

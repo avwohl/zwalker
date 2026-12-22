@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/deadline.z3",
+  "story_sha256": "babcab2c5bfa337cecf5793f2d93af4516c2c45baf28385e308eef1a9cd79f62",
   "walkthrough": "walkthroughs/deadline_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "convicted Mr\\.\\s+Baxter\\s+and\\s+Ms\\.\\s+Dunbar"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 13,
   "max_score": null,

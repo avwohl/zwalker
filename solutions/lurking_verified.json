@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/lurking.z3",
+  "story_sha256": "1862ef7ce4c25abd32d442392fe7eaba9c1595ed5411df75e99b06f43af6f5af",
   "walkthrough": "walkthroughs/lurking_verified_100.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "100",
+    "WIN_TEXT": "President of the Institute"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 100,
   "max_score": 100,
@@ -9,7 +15,7 @@
   "died": false,
   "win_text_seen": true,
   "turns": 310,
-  "num_commands": 306,
+  "num_commands": 302,
   "score_timeline": [
     {
       "step": 13,
@@ -22,92 +28,92 @@
       "score": 10
     },
     {
-      "step": 76,
+      "step": 75,
       "command": "e",
       "score": 15
     },
     {
-      "step": 78,
+      "step": 77,
       "command": "d",
       "score": 20
     },
     {
-      "step": 108,
+      "step": 107,
       "command": "pour wax on floor",
       "score": 25
     },
     {
-      "step": 112,
+      "step": 111,
       "command": "climb rope",
       "score": 30
     },
     {
-      "step": 118,
+      "step": 117,
       "command": "take paper",
       "score": 35
     },
     {
-      "step": 138,
+      "step": 137,
       "command": "dig in dirt",
       "score": 40
     },
     {
-      "step": 141,
+      "step": 140,
       "command": "throw stone at creature",
       "score": 45
     },
     {
-      "step": 165,
+      "step": 164,
       "command": "d",
       "score": 50
     },
     {
-      "step": 172,
+      "step": 171,
       "command": "take hand",
       "score": 55
     },
     {
-      "step": 184,
+      "step": 183,
       "command": "take bolt cutter",
       "score": 60
     },
     {
-      "step": 214,
+      "step": 213,
       "command": "d",
       "score": 65
     },
     {
-      "step": 220,
+      "step": 219,
       "command": "open valve with crowbar",
       "score": 70
     },
     {
-      "step": 246,
+      "step": 242,
       "command": "s",
       "score": 75
     },
     {
-      "step": 261,
+      "step": 257,
       "command": "z",
       "score": 80
     },
     {
-      "step": 281,
+      "step": 277,
       "command": "cut wire with cutter",
       "score": 85
     },
     {
-      "step": 289,
+      "step": 285,
       "command": "pour liquid on curtain",
       "score": 90
     },
     {
-      "step": 302,
+      "step": 298,
       "command": "put line in socket",
       "score": 95
     },
     {
-      "step": 304,
+      "step": 300,
       "command": "throw stone at creature",
       "score": 100
     }
@@ -168,7 +174,6 @@
     "z",
     "z",
     "z",
-    "n",
     "look",
     "n",
     "d",
@@ -344,9 +349,6 @@
     "w",
     "w",
     "w",
-    "u",
-    "se",
-    "u",
     "turn off flashlight",
     "e",
     "e",

@@ -53,9 +53,17 @@ def collect():
     verified = []
     rows = []
 
+    # Old compiler experiments include failed runs and paths to temporary
+    # builds. Only publish records for the exact binary and route in the index.
+    manifest = json.loads((REPO / "corpus_manifest.json").read_text())
+    releases = {(r["pub_path"], "walkthroughs/" + wt): r["pub_sha256"]
+                for r in manifest["games"] for wt in r["pub_walkthroughs"]}
     for path in tracked("solutions/*_verified.json"):
         d = load(path)
-        if not d or "score" not in d:
+        if not d or not d.get("won") or d.get("died"):
+            continue
+        digest = releases.get((d.get("game"), d.get("walkthrough")))
+        if not digest or digest != d.get("story_sha256"):
             continue
         verified.append(
             {
@@ -219,10 +227,9 @@ def render(verified, rows) -> str:
 
         <section>
             <h2>Verified Complete Solves ({len(verified)})</h2>
-            <p>These walkthroughs play the game start to finish for a perfect score,
-               verified by deterministic replay (<code>scripts/replay_solve.py</code>)
-               against a fixed RNG seed. The JSON includes the full command list and
-               a step-by-step score timeline; the text file is a plain command script.</p>
+            <p>Each walkthrough reaches the target score or the specified victory text.
+               The JSON file contains the commands, story digest, RNG seed and score changes.
+               The text file contains a command script.</p>
             <table>
                 <tr>
                     <th>Game</th>
@@ -261,14 +268,15 @@ def render(verified, rows) -> str:
             <pre style="background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 8px; overflow-x: auto;">
 {{
   "game": "games/zcode/zork1.z3",
+  "story_sha256": "37084966477d...",
   "walkthrough": "walkthroughs/zork1_verified_350.txt",
   "solver": "replay+seed",
   "rng_seed": 3,
   "score": 350,
   "max_score": 350,
   "won": true,
-  "turns": 499,
-  "num_commands": 431,
+  "turns": 505,
+  "num_commands": 438,
   "score_timeline": [ {{ "step": 3, "command": "enter window", "score": 10 }}, ... ],
   "commands": [ ... ]
 }}</pre>

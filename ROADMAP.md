@@ -1,5 +1,7 @@
 # Roadmap: solve every `.z`, compile every ZIL/ZILF, verify both builds
 
+> Historical notes. See [Search and replay](docs/SEARCH.md) for current commands and results.
+
 Three interlocking goals:
 
 1. **Solve every known published `.z`** — a verified zwalker walkthrough (replay to

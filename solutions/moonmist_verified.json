@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/moonmist.z3",
+  "story_sha256": "fef340b8dbbdf86a699285806f99b3ae00dd8d44f0394de31811256ead69d539",
   "walkthrough": "walkthroughs/moonmist_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "Congratulations, Ms\\. Smith! You've won the game"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 21,
   "max_score": null,

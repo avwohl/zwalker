@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/planetfall.z3",
+  "story_sha256": "fb6023561fd4a15aba5d921fc9213bacc2d99c513927a96aaa96e03ea86d9ca6",
   "walkthrough": "walkthroughs/planetfall_verified_80.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "80"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 80,
   "max_score": 80,

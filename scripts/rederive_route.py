@@ -30,23 +30,15 @@ Usage:
 """
 import argparse
 import os
+from pathlib import Path
 import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from zwalker.walker import GameWalker  # noqa: E402
-
-# Player-death texts (the enemy-death phrases are deliberately excluded).
-DEATH = (
-    'you have died', 'you are dead', "you're dead", 'removes your head',
-    'you have been killed', 'lurking grue', 'smothering you', 'booooooom',
-    'fills your lungs', 'deserve another chance', 'long way to fall',
-    'your disrespect', 'is suicide painless', 'too much for you',
-    'collapse from extreme', 'have passed away', '*** you have',
+from zwalker.replay import (  # noqa: E402
+    boot, command, is_death, load_directives, normalize, verify,
 )
-# Enemy-death / villain-defeat texts: NOT a player death.
-NOT_DEATH = ('breathes his last', 'black fog', 'he dies', 'slumps to the floor')
 
 
 class Died(Exception):
@@ -55,28 +47,23 @@ class Died(Exception):
 
 class Runner:
     def __init__(self, game, seed, verbose=False):
-        self.walker = GameWalker(open(game, 'rb').read())
-        self.walker.vm.rng.seed(seed)
-        self.walker.start()
+        self.data = Path(game).read_bytes()
+        self.vm, _ = boot(self.data, seed)
         self.seed = seed
         self.verbose = verbose
         self.sent = []
         self.last = ''
 
     def score(self):
-        m = self.walker.vm.memory
-        gtab = (m[0x0C] << 8) | m[0x0D]
-        v = (m[gtab + 2] << 8) | m[gtab + 3]
-        return v - 0x10000 if v & 0x8000 else v
+        return self.vm.get_score()
 
     def send(self, cmd):
-        out = self.walker.try_command(cmd, skip_if_tried=False).output
+        out = command(self.vm, normalize(cmd))
         self.sent.append(cmd)
         self.last = out
-        low = out.lower()
         if self.verbose:
             print(f"[{len(self.sent):4}] {cmd!r} -> {out.strip()[:70]!r}")
-        if any(d in low for d in DEATH) and not any(e in low for e in NOT_DEATH):
+        if is_death(out):
             raise Died(f"died at cmd {len(self.sent)} {cmd!r}: {out.strip()[:90]}")
         return out
 
@@ -127,23 +114,29 @@ def main():
     lo, hi = (a.seed, a.seed) if a.seed else (
         int(a.seeds.split('-')[0]), int(a.seeds.split('-')[-1]))
     route = load_route(a.route)
-    win_rx = re.compile(a.win_text, re.I | re.S) if a.win_text else None
+    directives = load_directives(a.route)
+    if a.win_text:
+        directives["WIN_TEXT"] = a.win_text
+    if a.max_score is not None:
+        directives["MAX_SCORE"] = a.max_score
+        directives.pop("WIN_TEXT_SUFFICIENT", None)
+    if a.out and Path(a.out).resolve() in (Path(a.game).resolve(), Path(a.route).resolve()):
+        ap.error("Choose an output file separate from the inputs")
 
     best = None
     for seed in range(lo, hi + 1):
         r = Runner(a.game, seed, a.verbose)
+        won = False
         try:
             for line in route:
                 r.step(line)
+            won = verify(r.data, r.sent, directives, [seed])["won"]
             status = 'completed'
         except Died as e:
             status = f'DIED: {e}'
         except Exception as e:  # noqa: BLE001
             status = f'FAULT: {type(e).__name__}: {e}'
         sc = r.score()
-        won = ((a.max_score is None or sc == a.max_score)
-               and status == 'completed'
-               and (win_rx is None or win_rx.search(r.last)))
         print(f"seed {seed}: {status} | score {sc}"
               + (f"/{a.max_score}" if a.max_score else "")
               + f" | {len(r.sent)} cmds"
@@ -153,10 +146,8 @@ def main():
         if won:
             if a.out:
                 with open(a.out, 'w') as f:
-                    if a.max_score:
-                        f.write(f"#% MAX_SCORE: {a.max_score}\n")
-                    if a.win_text:
-                        f.write(f"#% WIN_TEXT: {a.win_text}\n")
+                    for key, value in directives.items():
+                        f.write(f"#% {key}: {value}\n")
                     f.write(f"# Recorded by scripts/rederive_route.py from {a.route}\n"
                             f"# at interpreter RNG seed {seed}; {len(r.sent)} commands.\n"
                             f"# Replays deterministically (every adaptive retry baked in).\n")

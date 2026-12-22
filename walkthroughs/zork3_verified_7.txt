@@ -1,3 +1,4 @@
+#% WIN_TEXT: you have at last completed your quest in ZORK
 # Zork III — "The Dungeon Master" (Infocom Release 25, serial 860811, Z-machine V3)
 # VERIFIED COMPLETE SOLVE: 7/7 potential, won=True, died=False
 #

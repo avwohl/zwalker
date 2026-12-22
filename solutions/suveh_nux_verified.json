@@ -1,7 +1,12 @@
 {
   "game": "games/zcode/suveh_nux.z5",
+  "story_sha256": "29e3c35e150f5b6050d3781e8e27f349c958550beef2b1998aafe15018478191",
   "walkthrough": "walkthroughs/suveh_nux_verified_win.txt",
   "solver": "replay+seed",
+  "directives": {
+    "WIN_TEXT": "\\*\\*\\* You have escaped \\*\\*\\*"
+  },
+  "literal": false,
   "rng_seed": 1,
   "score": 0,
   "max_score": null,

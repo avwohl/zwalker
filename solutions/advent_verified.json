@@ -1,7 +1,13 @@
 {
   "game": "games/zcode/advent.z3",
+  "story_sha256": "03c19b3730f1b46b6e882944a255d1d58e4148e51fcce423dcd96792f476ebfa",
   "walkthrough": "walkthroughs/advent_verified_350.txt",
   "solver": "replay+seed",
+  "directives": {
+    "MAX_SCORE": "350",
+    "WIN_TEXT": "conquering adventurer off into the sunset"
+  },
+  "literal": false,
   "rng_seed": 3,
   "score": 350,
   "max_score": 350,

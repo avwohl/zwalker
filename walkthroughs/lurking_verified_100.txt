@@ -1,11 +1,12 @@
 #% MAX_SCORE: 100
 # The Lurking Horror (Infocom Release 221, serial 870918, Z-machine V3)
+# Direct VM replay omits blocked moves that the old walker rolled back.
 # VERIFIED COMPLETE SOLVE: 100/100, won=True, died=False
 #
 # Reproduce with the RNG-pinned replay harness (free, no API):
 #   cd ~/src/zwalker
 #   python3 scripts/replay_solve.py games/zcode/lurking.z3 walkthroughs/lurking_verified_100.txt --seeds 24 --out solutions/lurking_verified.json
-#   => lurking_verified_100.txt: VERIFIED 100/100 at seed 1 | 306 cmds | died=False | won=True
+#   => lurking_verified_100.txt: VERIFIED 100/100 at seed 1 | 302 cmds | died=False | won=True
 #
 # Ending: the high-voltage line is plugged into the lair box, the whitish
 # mass compacts into the winged frob, and the red-hot smooth stone thrown
@@ -112,7 +113,6 @@ press 1
 z
 z
 z
-n
 look
 n
 d
@@ -288,9 +288,6 @@ w
 w
 w
 w
-u
-se
-u
 turn off flashlight
 e
 e
